@@ -1,14 +1,20 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
+  - "apps/*"
+  - "packages/*"
 
-auditConfig:
-  # extract-zip 2.0.2 is the first patched release, but it is not published yet.
-  ignoreGhsas:
+audit:
+  ignore:
+    # extract-zip 2.0.2 is the first patched release, but it is not published yet.
     - GHSA-jmr9-qjv8-65gv
 
 minimumReleaseAgeExclude:
-  - '@cloudflare/workers-types@5.20261217.1'
+  - "@cloudflare/workers-types@5.20261217.1"
+  - "@santi020k/quality-darwin-arm64@4.1.0"
+  - "@santi020k/quality-darwin-x64@4.1.0"
+  - "@santi020k/quality-linux-arm64-gnu@4.1.0"
+  - "@santi020k/quality-linux-x64-gnu@4.1.0"
+  - "@santi020k/quality-win32-x64@4.1.0"
+  - "@santi020k/quality@4.1.0"
 
 allowBuilds:
   esbuild: true
@@ -21,3 +27,45 @@ overrides:
   tmp: 0.2.7
   uuid: 11.1.1
   yaml: ^2.8.3
+catalog:
+  "@astrojs/check": ^0.9.12
+  "@astrojs/sitemap": ^3.7.8
+  "@astrojs/ts-plugin": ^1.11.1
+  "@axe-core/playwright": ^4.14.1
+  "@biomejs/biome": 2.6.10
+  "@cloudflare/workers-types": ^5.20261217.1
+  "@commitlint/config-conventional": 21.3.0
+  "@eslint/markdown": ^9.0.0
+  "@hono/zod-validator": ^0.9.1
+  "@lhci/cli": ^0.18.0
+  "@playwright/test": ^1.66.1
+  "@santi020k/astro-doctor": 2.0.0
+  "@santi020k/commitprompt": 2.0.0
+  "@santi020k/og": 2.0.1
+  "@santi020k/pawl": 1.0.0
+  "@santi020k/pawl-policy": 1.0.0
+  "@santi020k/quality": 4.1.0
+  "@santi020k/tilde": 1.1.0
+  "@tailwindcss/vite": ^4.3.5
+  "@vitest/eslint-plugin": ^1.6.28
+  astro: ^7.5.2
+  eslint: ^10.17.0
+  eslint-plugin-astro: ^3.2.3
+  eslint-plugin-better-tailwindcss: ^4.12.0
+  eslint-plugin-hono: ^1.4.0
+  eslint-plugin-jsonc: ^3.4.2
+  eslint-plugin-no-only-tests: ^3.4.0
+  eslint-plugin-playwright: ^2.12.3
+  eslint-plugin-pnpm: ^1.9.1
+  eslint-plugin-unused-imports: ^4.4.1
+  eslint-plugin-yml: ^3.10.1
+  eslint-plugin-zod: ^5.6.1
+  hono: ^4.13.26
+  knip: ^6.56.2
+  tailwindcss: ^4.3.5
+  turbo: ^2.11.17
+  typescript: ^6.0.3
+  typescript-eslint: ^8.76.0
+  vitest: ^5.1.2
+  wrangler: ^4.176.0
+  zod: ^4.6.7

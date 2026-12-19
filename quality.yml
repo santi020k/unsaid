@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+# quality.yml — one code-quality workflow for this repository
+version: 1
+output: pretty
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  astro-check:
+    enabled: true
+    required: true
+  eslint:
+    enabled: false
+  knip:
+    enabled: true
+    required: true
+  prettier:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
+tasks:
+  pawl:
+    name: Shared JavaScript and documentation policy
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args:
+      [
+        --silent,
+        exec,
+        astro-doctor,
+        --require-files,
+        --format,
+        github,
+        --no-telemetry,
+        --fail-on,
+        warning,
+        --baseline,
+        .astro-doctor-baseline.json,
+      ]
+    working_directory: apps/web
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - astro.config.ts
+      - .astro-doctor-baseline.json
+      - pnpm-lock.yaml
+    parser: github-annotations
+  web-build:
+    name: Build the web app
+    command: pnpm
+    args: [--silent, turbo, run, build, --filter=@unsaid/web]
+    required: true
+    parser: generic
+  # Audits the built pages' social images and metadata. Run `quality check --only og-audit` after a build.
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --site, dist, --site-url, "https://unsaid.santi020k.com", --json]
+    working_directory: apps/web
+    required: true
+    depends_on: [web-build]
+    parser: santi-og-json
+# .github/workflows/deploy.yml plans and deploys the web Worker when it changed since its last deployment.
+# The API Worker is kept as project history and has no target.
+deploy:
+  ignore:
+    - apps/web/tests
+    - apps/web/playwright.config.ts
+    - apps/web/lighthouserc.cjs
+    - apps/web/lighthouserc.mobile.cjs
+    - apps/web/.astro-doctor-baseline.json
+  targets:
+    web:
+      package: "@unsaid/web"
+      build: true
+      steps:
+        # Written at deploy time, so the live check proves this commit is served.
+        - name: Write the deployed revision
+          command: sh
+          args: [-c, 'printf ''{"revision":"%s"}\n'' "$QUALITY_DEPLOY_REVISION" > apps/web/dist/release.json']
+        - name: Deploy the Worker
+          command: pnpm
+          args: [--filter, "@unsaid/web", exec, wrangler, deploy]
+      check:
+        urls:
+          - https://unsaid.santi020k.com/
+          - https://unsaid.santi020k.com/es/
+          - https://unsaid.santi020k.com/privacy/
+          - https://unsaid.santi020k.com/sitemap-index.xml
+        revision_url: https://unsaid.santi020k.com/release.json
+hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files with Pawl
+        command: pnpm
+        args: [--silent, exec, pawl, check, --changed, --ci, --format, json]
+        parser: pawl-json
+      - name: Check spelling with Tilde
+        command: pnpm
+        args: [--silent, exec, tilde, check]
+  commit-msg:
+    steps:
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
+        pass_hook_args: true
+  pre-push:
+    steps:
+      - name: Type-check the apps
+        command: pnpm
+        args: [run, check]

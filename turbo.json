@@ -3,16 +3,11 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".astro/**"],
-      "env": ["PUBLIC_API_URL", "PUBLIC_TURNSTILE_SITE_KEY"]
+      "outputs": ["dist/**", ".astro/**"]
     },
     "dev": {
       "cache": false,
       "persistent": true
-    },
-    "lint": {
-      "dependsOn": ["^build"],
-      "inputs": ["**/*.{ts,tsx,js,astro}"]
     },
     "check": {
       "dependsOn": ["^build"],
