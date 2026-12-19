@@ -1,0 +1,19 @@
+{
+  "cacheKey": "preset-v8",
+  "entries": {
+    "en.png": {
+      "baseDirectory": "public/og",
+      "digest": "e9b380ff1b8aa1f65b69a4cd5fd74eb7cbd154eb891c4a3f381d647dc6bc7327",
+      "fingerprint": "9e16f368cf8c21bd01344e609b03feab4e968b24032309e551c8675614b50d05",
+      "output": "en.png"
+    },
+    "es.png": {
+      "baseDirectory": "public/og",
+      "digest": "e700a2b6eb24545d2d2e6e669a610fa83d5afbdcfa57ef5ad643be3a7fad90b4",
+      "fingerprint": "1079fde0ca257f0dacd3091d0cc768dad9ccdd443db3b14597b32092591beb50",
+      "output": "es.png"
+    }
+  },
+  "generatorVersion": "2.0.1",
+  "version": 3
+}
