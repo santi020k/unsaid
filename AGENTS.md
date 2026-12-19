@@ -1,5 +1,7 @@
 # AGENTS.md — Unsaid
 
+The public archive is a bilingual demo with sample posts and private, in-page previews. Deploy only the web workspace. The API rules below apply to the original backend, which is preserved as project history.
+
 This file gives AI agents full context for working on this codebase. Read it entirely before making any changes.
 
 ---

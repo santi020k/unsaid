@@ -1,124 +1,82 @@
-# Unsaid
+<h1 align="center">
+  <a href="https://unsaid.santi020k.com/">
+    <img src="apps/web/public/logo-simple-cropped-transparent.webp" alt="Unsaid" width="260">
+  </a>
+</h1>
 
-> The things everyone knows. The things nobody says.
+<p align="center">
+  <strong>A bilingual experiment in anonymous writing.</strong>
+</p>
 
-An anonymous platform for sharing hard truths and unfiltered observations about life. No accounts. No tracking. Just truth.
+<p align="center">
+  <a href="https://unsaid.santi020k.com/">Try it in English</a> ·
+  <a href="https://unsaid.santi020k.com/es/">Try it in Spanish</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="https://santi020k.com/projects/">More projects</a>
+</p>
 
----
+> **Archived project.** The public demo preserves the reading and writing
+> experience with sample posts and a private preview.
 
-## Stack
+I built Unsaid to get hands-on experience with AI in a small product. The
+premise was simple. What would people write if a short observation could
+stand on its own without a name attached? That gave me a concrete way to
+explore bilingual content, automated translation, and how an anonymous feed
+might handle spam and moderation.
 
-| Layer | Technology |
-|---|---|
-| Monorepo | Turborepo + pnpm workspaces |
-| Frontend | Astro 6 + Tailwind CSS v4 |
-| Backend | Hono on Cloudflare Workers |
-| Database | Cloudflare D1 (SQLite at the edge) |
-| Rate limiting | Cloudflare KV |
-| CAPTCHA | Cloudflare Turnstile |
-| Hosting | Cloudflare Workers (Astro web + Hono API) |
-| i18n | Astro i18n routing (`en` default, `es`) |
-| Linting | `@santi020k/eslint-config-basic` |
+I kept the demo after the experiment ended so people could still try the
+experience and see how the original system was built.
 
-## Monorepo structure
+[![The Unsaid writing form, a private draft preview, and sample observations](docs/assets/readme/demo.webp)](https://unsaid.santi020k.com/)
 
-```
-unsaid/
-├── apps/
-│   ├── web/              Astro 6 frontend → Cloudflare Worker (static assets + SSR)
-│   └── api/              Hono backend → Cloudflare Workers
-├── packages/
-│   └── shared/           TypeScript types shared across apps
-├── docs/
-│   ├── brand.md          Brand guidelines, color system, typography
-│   └── deploy.md         Step-by-step Cloudflare deployment guide
-└── CLAUDE.md             AI agent context for future development
-```
+## Try the writing demo
 
-## Getting started
+1. Browse the sample posts in English or Spanish.
+2. Write a short observation and select **Preview privately**.
+3. Read it as a card in the feed. The preview stays on the current page and
+   clears when you leave or reload it.
 
-### Prerequisites
+The displayed posts are samples. Your preview text stays in the browser.
 
-- Node.js ≥ 22 (see `.node-version`)
-- pnpm ≥ 10 — `npm i -g pnpm`
-- Wrangler CLI — installed as a local devDependency
+## Run locally
 
-### Install
+Use Node.js 22.23.4 or newer and pnpm 10.32.1.
 
-```bash
-git clone <repo>
-cd unsaid
-pnpm install
-```
-
-### Environment variables
-
-Copy the example files and fill in your values:
-
-```bash
-cp apps/web/.env.example apps/web/.env
-cp apps/api/.dev.vars.example apps/api/.dev.vars
-```
-
-| Variable | App | Description |
-|---|---|---|
-| `PUBLIC_API_URL` | web | Workers API URL (`http://localhost:8787` locally) |
-| `PUBLIC_TURNSTILE_SITE_KEY` | web | Turnstile site key (use test key locally) |
-| `TURNSTILE_SECRET_KEY` | api | Turnstile secret key (use test key locally) |
-| `ALLOWED_ORIGINS` | api | Comma-separated frontend origins for CORS |
-
-**Turnstile test keys** (always pass, safe for local dev):
-- Site key: `1x00000000000000000000AA`
-- Secret key: `1x0000000000000000000000000000000AA`
-
-### Local development
-
-Run both apps simultaneously:
-
-```bash
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Or individually:
+Open [localhost:4321](http://localhost:4321/) for English or
+[localhost:4321/es](http://localhost:4321/es/) for Spanish. The browser demo
+runs with the web workspace alone.
 
-```bash
-pnpm --filter @unsaid/web dev    # http://localhost:4321
-pnpm --filter @unsaid/api dev    # http://localhost:8787
+### Verify the project
+
+```sh
+pnpm --filter @unsaid/web exec playwright install chromium
+pnpm lint
+pnpm check
+pnpm test
+pnpm build
 ```
 
-For the API, you need a local D1 database first:
+## What the archive preserves
 
-```bash
-pnpm --filter @unsaid/api run db:migrate
+| Path | Purpose |
+| --- | --- |
+| [`apps/web`](apps/web) | Static Astro and Tailwind CSS demo served by Cloudflare Workers. |
+| [`apps/api`](apps/api) | Original Hono service for public posting, with D1 storage, KV rate limits, Turnstile checks, and Workers AI integrations. |
+| [`packages/shared`](packages/shared) | Shared TypeScript types and content limits. |
+
+### Publish the web demo
+
+```sh
+pnpm deploy:web
 ```
 
-## Scripts
+The public demo uses [`apps/web/wrangler.jsonc`](apps/web/wrangler.jsonc).
+The original posting service remains in the repository as project history.
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Start all apps in parallel (watch mode) |
-| `pnpm build` | Build all packages and apps |
-| `pnpm lint` | ESLint across all workspaces |
-| `pnpm check` | TypeScript type-check across all workspaces |
-| `pnpm test` | Run test suites |
-| `pnpm spellcheck` | cspell on Markdown and JSON files |
-| `pnpm knip` | Detect unused exports and dependencies |
-## Contributing
-
-This project enforces Conventional Commits via a `commit-msg` hook:
-
-```
-type(scope): description
-
-# Types: feat | fix | chore | docs | style | refactor | perf | test | ci | build | revert
-# Max ~150 chars in the description
-```
-
-The `pre-commit` hook runs lint-staged (ESLint + cspell) on staged files.
-The `pre-push` hook runs spellcheck, lint, and type-check across all workspaces.
-
-## Documentation
-
-- [Brand guidelines](docs/brand.md) — colors, typography, tone of voice
-- [Deployment guide](docs/deploy.md) — step-by-step Cloudflare setup
-- [CLAUDE.md](CLAUDE.md) — AI agent context for development sessions
+Built by [Santiago Molina](https://santi020k.com/). Released under the
+[MIT License](LICENSE).
