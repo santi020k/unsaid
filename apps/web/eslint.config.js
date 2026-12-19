@@ -35,7 +35,7 @@ export default [
   },
   {
     name: 'web/ignores',
-    ignores: ['.astro/**', 'dist/**', 'node_modules/**']
+    ignores: ['.astro/**', '.wrangler/**', 'dist/**', 'node_modules/**']
   },
   {
     name: 'web/lighthouse-ci-commonjs',

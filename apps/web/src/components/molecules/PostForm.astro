@@ -3,7 +3,6 @@ import Button from '@/components/atoms/Button.astro'
 
 import { useTranslations } from '@/i18n/utils'
 import type { SupportedLocale } from '@/site.config'
-import { SITE } from '@/site.config'
 import { POST_MAX_LENGTH, POST_MIN_LENGTH } from '@unsaid/shared'
 
 interface Props {
@@ -18,20 +17,28 @@ const charCountTemplate = t('form.chars_left', { n: '__N__' })
 <section id="post-form-section" class="truth-card" aria-label={t('form.title')} data-animate>
   <h2 id="form-heading" class="mb-6 heading-display text-2xl">{t('form.title')}</h2>
 
-  <form id="post-form" novalidate>
-    <input type="hidden" name="locale" value={locale} />
+  <p id="preview-description" class="mb-5 text-sm text-text-muted">{t('demo.description')}</p>
+  <noscript><p>{t('demo.javascript')}</p></noscript>
+  <form
+    id="post-form"
+    data-count-template={charCountTemplate}
+    data-short={t('form.error.too_short')}
+    data-long={t('form.error.too_long')}
+    data-success={t('form.success')}
+    novalidate
+  >
 
     <div class="relative">
       <textarea
         id="post-content"
-        name="content"
         rows={4}
         maxlength={POST_MAX_LENGTH}
         minlength={POST_MIN_LENGTH}
         placeholder={t('form.placeholder')}
         class="field-surface"
         aria-labelledby="form-heading"
-        aria-describedby="char-count form-status"
+        aria-describedby="preview-description char-count form-status"
+        disabled
         required
       >
       </textarea>
@@ -53,211 +60,68 @@ const charCountTemplate = t('form.chars_left', { n: '__N__' })
       >
       </p>
 
-      <!-- Turnstile left, submit right on sm+; stacked on narrow screens so ~300px widget + label fit. -->
-      <div
+      <Button
+        type="submit"
         class="
-          flex flex-col gap-4
-          sm:flex-row sm:items-center sm:justify-between sm:gap-6
+          w-full
+          sm:w-auto sm:self-end
         "
+        id="submit-btn"
+        disabled
       >
-        <div
-          class="
-            turnstile-host flex shrink-0 justify-center
-            sm:justify-start
-            [&_.cf-turnstile]:inline-block
-            [&_.cf-turnstile_iframe]:max-w-full
-            [&_.cf-turnstile_iframe]:rounded-card
-            [&_.cf-turnstile_iframe]:border
-            [&_.cf-turnstile_iframe]:border-border/50
-            [&_.cf-turnstile_iframe]:shadow-none
-          "
-        >
-          <div
-            class="cf-turnstile"
-            data-sitekey={SITE.turnstileSiteKey}
-            data-theme="dark"
-            data-size="normal"
-          >
-          </div>
-        </div>
-        <Button
-          type="submit"
-          class="
-            w-full shrink-0
-            sm:w-auto sm:self-center
-          "
-          id="submit-btn"
-        >
-          {t('form.submit')}
-        </Button>
-      </div>
+        {t('form.submit')}
+      </Button>
     </div>
   </form>
 </section>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
+<script>
+  import { POST_MAX_LENGTH, POST_MIN_LENGTH } from '@unsaid/shared'
 
-<script
-  is:inline
-  define:vars={{
-    locale,
-    maxLen: POST_MAX_LENGTH,
-    minLen: POST_MIN_LENGTH,
-    apiUrl: SITE.apiUrl,
-    charCountTemplate,
-    msgSubmitting: t('form.submitting'),
-    msgSubmit: t('form.submit'),
-    msgSuccess: t('form.success'),
-    errShort: t('form.error.too_short'),
-    errLong: t('form.error.too_long'),
-    errCaptcha: t('form.error.captcha_required'),
-    errLimit: t('form.error.limit'),
-    errGeneric: t('form.error.generic'),
-    errNetwork: t('form.error.network')
-  }}
->
-const form = document.getElementById('post-form')
-const textarea = document.getElementById('post-content')
+  function initializePreview() {
+    const form = document.querySelector<HTMLFormElement>('#post-form')
+    const input = document.querySelector<HTMLTextAreaElement>('#post-content')
+    const button = document.querySelector<HTMLButtonElement>('#submit-btn')
+    const counter = document.querySelector('#char-count')
+    const status = document.querySelector('#form-status')
+    const preview = document.querySelector<HTMLElement>('#truth-preview')
+    const previewText = document.querySelector('#truth-preview-content')
 
-/** Astro/ESLint-friendly multiline textarea leaves whitespace-only body; strip so caret starts at line 1. */
-if (textarea) textarea.value = textarea.value.trimStart()
+    if (!form || !input || !button || !counter || !status || !preview || !previewText) return
 
-const charCount = document.getElementById('char-count')
-const statusEl = document.getElementById('form-status')
-const submitBtn = document.getElementById('submit-btn')
+    input.disabled = false
+    button.disabled = false
 
-function setCharCountRemaining(remaining) {
-  if (!charCount) return
+    const updateCount = () => {
+      const remaining = String(POST_MAX_LENGTH - input.value.length)
 
-  charCount.textContent = charCountTemplate.replace('__N__', String(remaining))
-}
+      counter.textContent = form.dataset.countTemplate?.replace('__N__', remaining) ?? ''
+    }
 
-textarea?.addEventListener('input', () => {
-  setCharCountRemaining(maxLen - textarea.value.length)
-})
+    input.addEventListener('input', updateCount)
+    form.addEventListener('submit', event => {
+      event.preventDefault()
 
-function showStatus(msg, isError = false) {
-  if (!statusEl) return
+      const content = input.value.trim()
+      const error = content.length < POST_MIN_LENGTH ? form.dataset.short :
+        content.length > POST_MAX_LENGTH ? form.dataset.long : undefined
 
-  statusEl.textContent = msg
+      status.classList.remove('hidden')
+      status.textContent = error ?? form.dataset.success ?? ''
 
-  statusEl.classList.remove('hidden', 'text-text-muted', 'text-danger', 'text-success')
+      if (error) {
+        input.setAttribute('aria-invalid', 'true')
+        input.focus()
+        return
+      }
 
-  statusEl.classList.add(isError ? 'text-danger' : 'text-success')
-}
-
-form?.addEventListener('submit', async e => {
-  e.preventDefault()
-
-  const content = textarea?.value.trim() ?? ''
-
-  if (content.length < minLen) {
-    showStatus(errShort, true)
-
-    return
-  }
-
-  if (content.length > maxLen) {
-    showStatus(errLong, true)
-
-    return
-  }
-
-  const token = document.querySelector('[name="cf-turnstile-response"]')?.value
-
-  if (!token) {
-    showStatus(errCaptcha, true)
-
-    return
-  }
-
-  const tempId =
-    typeof globalThis.crypto !== 'undefined' && 'randomUUID' in globalThis.crypto
-      ? globalThis.crypto.randomUUID() :
-      `t-${String(Date.now())}`
-
-  window.dispatchEvent(
-    new CustomEvent('truth:optimistic-start', { detail: { content, tempId } })
-  )
-
-  const formSection = document.getElementById('post-form-section')
-  const resetSubmitLabel = () => {
-    if (submitBtn) submitBtn.textContent = msgSubmit
-  }
-
-  submitBtn?.setAttribute('disabled', '')
-
-  if (submitBtn) submitBtn.textContent = msgSubmitting
-
-  const revertOptimistic = () => {
-    window.dispatchEvent(
-      new CustomEvent('truth:optimistic-revert', { detail: { tempId } })
-    )
-  }
-
-  const flashSuccess = () => {
-    formSection?.classList.add('form-publish-success')
-    window.setTimeout(() => {
-      formSection?.classList.remove('form-publish-success')
-    }, 1000)
-  }
-
-  try {
-    const res = await fetch(`${apiUrl}/api/posts`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content, locale, captchaToken: token })
+      input.removeAttribute('aria-invalid')
+      previewText.textContent = content
+      preview.hidden = false
+      input.value = ''
+      updateCount()
     })
-
-    if (res.status === 429) {
-      showStatus(errLimit, true)
-      revertOptimistic()
-      return
-    }
-
-    if (!res.ok) {
-      showStatus(errGeneric, true)
-      revertOptimistic()
-      return
-    }
-
-    const json = await res.json()
-    const post = json && json.data && json.data.post
-
-    if (!post) {
-      showStatus(errGeneric, true)
-      revertOptimistic()
-      return
-    }
-
-    window.dispatchEvent(
-      new CustomEvent('truth:publish-success', { detail: { post, tempId } })
-    )
-
-    showStatus(msgSuccess, false)
-    flashSuccess()
-
-    form.reset()
-
-    if (textarea) textarea.value = textarea.value.trimStart()
-
-    setCharCountRemaining(maxLen)
-
-    window.turnstile?.reset()
-  } catch (err) {
-    const isNetwork =
-      err instanceof TypeError &&
-      /failed to fetch|networkerror|load failed|internet disconnected/i.test(
-        String(err.message)
-      )
-
-    showStatus(
-      isNetwork ? errNetwork : errGeneric, true
-    )
-    revertOptimistic()
-  } finally {
-    submitBtn?.removeAttribute('disabled')
-    resetSubmitLabel()
   }
-})
+
+  document.addEventListener('astro:page-load', initializePreview)
 </script>

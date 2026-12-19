@@ -1,5 +1,13 @@
 export const ui = {
   en: {
+    'archive.label': 'Project archive',
+    'archive.notice': 'Unsaid is an archived project by Santiago Molina.',
+    'archive.website': 'Visit santi020k.com',
+    'demo.sample_two': 'A quiet afternoon can feel like an accomplishment when you finally let yourself have one.',
+    'demo.sample_one': 'Sometimes a familiar routine is the easiest thing to mistake for a choice.',
+    'demo.preview': 'Your private preview',
+    'demo.javascript': 'Enable JavaScript to preview your own text.',
+    'demo.description': 'Archived AI experiment. Try writing a short observation. Your preview stays on this page and clears when you leave.',
     'nav.home': 'Home',
     'nav.about': 'About',
     'nav.skip_to_content': 'Skip to main content',
@@ -12,28 +20,18 @@ export const ui = {
     'hero.eyebrow': 'Anonymous. Always.',
     'hero.headline': 'The things everyone knows.\nThe things nobody says.',
     'hero.sub': 'No names. No filters. Just truth.',
-    'hero.cta': 'Share a truth',
+    'hero.cta': 'Try the writing demo',
 
-    'feed.title': 'Recent truths',
-    'feed.empty': 'No truths yet. Be the first.',
-    'feed.load_more': 'Load more',
-    'feed.loading': 'Loading more…',
+    'feed.title': 'Sample truths',
     'feed.badge_auto_translation': 'Automated translation',
     'feed.badge_auto_translation_title':
       'This text was automatically translated from a post written in another language.',
 
     'form.title': 'Say it.',
     'form.placeholder': 'Type your truth here…',
-    'form.submit': 'Publish anonymously',
-    'form.submitting': 'Publishing…',
+    'form.submit': 'Preview privately',
     'form.chars_left': '{n} characters left',
-    'form.success': 'Truth published.',
-    'form.error.generic': 'Something went wrong. Try again.',
-    'form.error.limit': 'Daily limit reached. Come back tomorrow.',
-    'form.error.captcha': 'CAPTCHA failed. Please try again.',
-    'form.error.captcha_required': 'Please complete the CAPTCHA before publishing.',
-    'form.error.network':
-      'Cannot reach the API. If you are developing locally, confirm the API is running (port 8787) and PUBLIC_API_URL is set.',
+    'form.success': 'Preview ready below.',
     'form.error.too_short': 'Too short. Say a bit more.',
     'form.error.too_long': 'Too long. Keep it tight.',
 
@@ -44,36 +42,26 @@ export const ui = {
     'footer.author': 'Santiago Molina',
     'footer.repo': 'GitHub',
     'footer.repo_aria': 'View the Unsaid source code on GitHub',
-    'footer.privacy': 'No data collected. No cookies. No bullshit.',
+    'footer.privacy': 'Private writing preview',
     'footer.legal_nav_aria': 'Legal',
     'footer.legal_privacy': 'Privacy',
     'footer.legal_terms': 'Terms of use',
 
-    'legal.last_updated': 'Last updated: April 26, 2026',
+    'legal.last_updated': 'Last updated: December 12, 2026',
     'legal.privacy_title': 'Privacy policy',
-    'legal.privacy_desc':
-      'What Unsaid collects and how we use information when you read or post on this site.',
+    'legal.privacy_desc': 'How the Unsaid archive handles demo text and site traffic.',
     'legal.terms_title': 'Terms of use',
     'legal.terms_desc': 'How you may use the Unsaid service, and limitations of liability.',
 
     'privacy.summary_title': 'Summary',
-    'privacy.summary_body':
-      'Unsaid is built to be anonymous. There are no user accounts, no first-party marketing cookies, and we do not sell your personal information. This page explains what the service and its infrastructure still need to process so the site can work, stay available, and resist abuse.',
+    'privacy.summary_body': 'This archived demo provides sample posts and a private writing preview.',
     'privacy.content_title': 'Content you see and share',
-    'privacy.content_body':
-      'Truths you publish and read are stored and displayed for others to see in the app. We keep what is required to run the feed, including the text of each post, its language, identifiers needed for our database, and a timestamp. Posts are public. Do not share secrets or data you are not allowed to make public.',
-    'privacy.abuse_title': 'Abuse protection and short-lived technical data',
-    'privacy.abuse_body':
-      'To limit spam, we use a CAPTCHA (Cloudflare Turnstile) and a daily per-IP posting limit. For the limit, a short-lived key tied to your IP may be written to storage at the network edge, with a maximum retention on the order of a day, so a counter can be enforced. The CAPTCHA check is performed when you post; the token is not stored on our server as part of the post. Traffic may pass through the operator’s network (for example Cloudflare) and can be subject to that provider’s logging and security practices as described in their own policies.',
+    'privacy.content_body': 'Text you enter stays on the page in your browser and clears when you leave.',
     'privacy.no_profile_title': 'No sign-in, no analytics profile',
     'privacy.no_profile_body':
       'We do not maintain accounts or a profile of you. We do not use your data for targeted advertising. Your browser and device may still send information that is normal for any website, such as IP address and user-agent; our goal is to use the minimum that service providers and the platform need to deliver and protect the app.',
-    'privacy.translation_title': 'Automated translation',
-    'privacy.translation_body':
-      'If enabled by the operator, Unsaid may generate a translated version of a public post to show it in another language. Translation is derived only from the public post text and may be sent to the configured translation provider.',
     'privacy.choices_title': 'Your choices',
-    'privacy.choices_body':
-      'You can choose not to use the site, not to post, or to use a browser and network setup that you trust. Do not use Unsaid if the processing described here is not acceptable to you.',
+    'privacy.choices_body': 'You can browse the sample posts without entering text.',
     'privacy.contact_title': 'Contact',
     'privacy.contact_prefix': 'The project is',
     'privacy.contact_github': 'open on GitHub',
@@ -85,14 +73,11 @@ export const ui = {
       'This policy may be updated from time to time. The “Last updated” line at the top of this page will be revised when material changes are made. Your continued use of the site after changes are posted means you understand the new description.',
 
     'terms.acceptance_title': 'Acceptance',
-    'terms.acceptance_body':
-      'By using Unsaid (this website and the related API) you agree to these terms. If you do not agree, do not use the service.',
+    'terms.acceptance_body': 'By using this site you agree to these terms.',
     'terms.service_title': 'The service',
-    'terms.service_body':
-      'Unsaid provides a way to read and post anonymous, public messages. The service, its availability, and its features can change or end at any time, without prior notice, including for maintenance, cost, or legal reasons.',
+    'terms.service_body': 'Unsaid is an archived experiment with sample posts and a private writing preview.',
     'terms.content_title': 'Your content',
-    'terms.content_body':
-      'You are responsible for the content you post. It must be lawful in your jurisdiction. You may not use the service to harm others, harass, spread malware, infringe others’ rights, or break applicable law. You grant the operators a non-exclusive, worldwide, royalty-free license to store, process, display, and translate your posts as needed to run the service, including in automated or mirrored form where the software does so. You can stop posting at any time, but what was already public may have been read or cached by others; we are not required to remove past posts from every place the internet has copied them.',
+    'terms.content_body': 'Your preview stays on this page. Avoid entering sensitive or identifying information.',
     'terms.disclaimer_title': 'Disclaimer of warranties',
     'terms.disclaimer_prefix': 'The service and the',
     'terms.disclaimer_project': 'open-source project',
@@ -118,6 +103,14 @@ export const ui = {
     'terms.contact_suffix': '. The footer links to the author site for other inquiries.'
   },
   es: {
+    'archive.label': 'Archivo del proyecto',
+    'archive.notice': 'Unsaid es un proyecto archivado de Santiago Molina.',
+    'archive.website': 'Visitar santi020k.com',
+    'demo.sample_two': 'Una tarde tranquila puede sentirse como un logro cuando por fin te das permiso de tenerla.',
+    'demo.sample_one': 'A veces es fácil confundir una rutina conocida con una decisión propia.',
+    'demo.preview': 'Tu vista previa privada',
+    'demo.javascript': 'Activa JavaScript para previsualizar tu texto.',
+    'demo.description': 'Experimento de IA archivado. Escribe una observación breve. La vista previa se queda en esta página y se borra cuando sales.',
     'nav.home': 'Inicio',
     'nav.about': 'Acerca de',
     'nav.skip_to_content': 'Saltar al contenido principal',
@@ -130,28 +123,18 @@ export const ui = {
     'hero.eyebrow': 'Anónimo. Siempre.',
     'hero.headline': 'Las cosas que todos saben.\nLas que nadie dice.',
     'hero.sub': 'Sin nombres. Sin filtros. Solo verdad.',
-    'hero.cta': 'Compartir una verdad',
+    'hero.cta': 'Prueba la demo de escritura',
 
-    'feed.title': 'Verdades recientes',
-    'feed.empty': 'Sin verdades aún. Sé el primero.',
-    'feed.load_more': 'Cargar más',
-    'feed.loading': 'Cargando más…',
+    'feed.title': 'Verdades de ejemplo',
     'feed.badge_auto_translation': 'Traducción automática',
     'feed.badge_auto_translation_title':
       'Este texto se tradujo automáticamente desde una publicación escrita en otro idioma.',
 
     'form.title': 'Dilo.',
     'form.placeholder': 'Escribe tu verdad aquí…',
-    'form.submit': 'Publicar anónimamente',
-    'form.submitting': 'Publicando…',
+    'form.submit': 'Previsualizar en privado',
     'form.chars_left': '{n} caracteres restantes',
-    'form.success': 'Verdad publicada.',
-    'form.error.generic': 'Algo salió mal. Intenta de nuevo.',
-    'form.error.limit': 'Límite diario alcanzado. Vuelve mañana.',
-    'form.error.captcha': 'CAPTCHA fallido. Intenta de nuevo.',
-    'form.error.captcha_required': 'Completa el CAPTCHA antes de publicar.',
-    'form.error.network':
-      'No se puede conectar a la API. En desarrollo local, confirma que la API está en marcha (puerto 8787) y que PUBLIC_API_URL es correcta.',
+    'form.success': 'Tu vista previa está abajo.',
     'form.error.too_short': 'Muy corto. Di un poco más.',
     'form.error.too_long': 'Muy largo. Sé más conciso.',
 
@@ -162,36 +145,26 @@ export const ui = {
     'footer.author': 'Santiago Molina',
     'footer.repo': 'GitHub',
     'footer.repo_aria': 'Ver el código fuente de Unsaid en GitHub',
-    'footer.privacy': 'Sin datos recopilados. Sin cookies. Sin mentiras.',
+    'footer.privacy': 'Vista previa privada',
     'footer.legal_nav_aria': 'Información legal',
     'footer.legal_privacy': 'Privacidad',
     'footer.legal_terms': 'Términos de uso',
 
-    'legal.last_updated': 'Última actualización: 26 de abril de 2026',
+    'legal.last_updated': 'Última actualización: 12 de diciembre de 2026',
     'legal.privacy_title': 'Política de privacidad',
-    'legal.privacy_desc':
-      'Qué recopila Unsaid y cómo se usa la información al leer o publicar en este sitio.',
+    'legal.privacy_desc': 'Cómo gestiona el archivo de Unsaid el texto de la demo y el tráfico del sitio.',
     'legal.terms_title': 'Términos de uso',
     'legal.terms_desc': 'Cómo puedes usar el servicio Unsaid y limitaciones de responsabilidad.',
 
     'privacy.summary_title': 'Resumen',
-    'privacy.summary_body':
-      'Unsaid está pensado para ser anónimo. No hay cuentas de usuario, no usamos cookies de marketing propias, y no vendemos tu información personal. Esta página explica qué debe procesar el servicio y su infraestructura para que el sitio funcione, esté disponible y pueda contener abusos.',
+    'privacy.summary_body': 'Esta demo archivada incluye publicaciones de ejemplo y una vista previa privada.',
     'privacy.content_title': 'Contenido que ves y compartes',
-    'privacy.content_body':
-      'Las publicaciones se almacenan y se muestran para que otras personas las vean. Conservamos lo necesario para el feed, incluido el texto, el idioma, identificadores requeridos por la base de datos, y la fecha. Las publicaciones son públicas. No compartas secretos ni datos que no puedas publicar abiertamente.',
-    'privacy.abuse_title': 'Protección frente al abuso y datos técnicos de breve retención',
-    'privacy.abuse_body':
-      'Para limitar el spam usamos un CAPTCHA (Cloudflare Turnstile) y un límite diario de publicaciones por dirección IP. Para ese límite puede guardarse de forma breve en el edge una clave vinculada a tu IP, con una retención en el orden de un día, para contar y hacer cumplir el tope. El CAPTCHA se valida al publicar; el token no se guarda en nuestro servidor como parte de la publicación. El tráfico puede transitar por la red del operador (por ejemplo Cloudflare) y estar sujeto a las prácticas de registro y seguridad descritas en la política de dicho proveedor.',
+    'privacy.content_body': 'El texto que escribas se queda en la página de tu navegador y se borra cuando sales.',
     'privacy.no_profile_title': 'Sin registro, sin perfil analítico',
     'privacy.no_profile_body':
       'No mantenemos cuentas ni un perfil tuyo. No usamos tus datos para publicidad segmentada. Tu explorador y dispositivo aún envían la información que es habitual en cualquier sitio (por ejemplo IP y user-agent); nuestro objetivo es emplear el mínimo que el proveedor y la plataforma requieran para servir y proteger la app.',
-    'privacy.translation_title': 'Traducción automática',
-    'privacy.translation_body':
-      'Si quien opera la instancia la activa, Unsaid puede generar una versión traducida de una publicación pública para mostrarla en otro idioma. La traducción se obtiene solo a partir del texto público y puede enviarse al proveedor de traducción configurado.',
     'privacy.choices_title': 'Tu elección',
-    'privacy.choices_body':
-      'Puedes dejar de usar el sitio, dejar de publicar, o emplear un explorador y una red de confianza. No utilices Unsaid si el procesamiento descrito no te resulta aceptable.',
+    'privacy.choices_body': 'Puedes leer las publicaciones de ejemplo sin escribir nada.',
     'privacy.contact_title': 'Contacto',
     'privacy.contact_prefix': 'El proyecto está',
     'privacy.contact_github': 'abierto en GitHub',
@@ -203,14 +176,11 @@ export const ui = {
       'Esta política puede actualizarse. La línea «Última actualización» al inicio refleja cambios relevantes. Si sigues usando el sitio tras la publicación de los cambios, aceptas la descripción actualizada.',
 
     'terms.acceptance_title': 'Aceptación',
-    'terms.acceptance_body':
-      'Al usar Unsaid (este sitio y la API asociada) aceptas estos términos. Si no estás de acuerdo, no uses el servicio.',
+    'terms.acceptance_body': 'Al usar este sitio, aceptas estos términos.',
     'terms.service_title': 'El servicio',
-    'terms.service_body':
-      'Unsaid ofrece leer y publicar mensajes anónimos y públicos. El servicio, su disponibilidad y sus funciones pueden cambiar o interrumpirse en cualquier momento, con o sin aviso previo, por motivos técnicos, de coste o legales.',
+    'terms.service_body': 'Unsaid es un experimento archivado con publicaciones de ejemplo y una vista previa privada.',
     'terms.content_title': 'Tu contenido',
-    'terms.content_body':
-      'Eres responsable de lo que publicas. Debe respetar la ley de tu jurisdicción. No utilices el servicio para dañar a terceros, acosar, difundir malware, vulnerar derechos ajenos ni cometer ilícitos. Otorgas a quienes operan el servicio una licencia no exclusiva, mundial y libre de regalías para almacenar, procesar, mostrar y traducir tus publicaciones en la medida necesaria para ofrecer el servicio, incluso con automatización. Puedes dejar de publicar, pero el contenido ya publicado pudo leerse o almacenarse en caché por otras partes; no estamos obligados a borrar el pasado de todos los rastros en internet.',
+    'terms.content_body': 'Tu vista previa se queda en esta página. Evita escribir información confidencial o que te identifique.',
     'terms.disclaimer_title': 'Exención de garantías',
     'terms.disclaimer_prefix': 'El servicio y el',
     'terms.disclaimer_project': 'código abierto',

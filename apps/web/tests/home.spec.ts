@@ -39,7 +39,7 @@ test('English homepage renders post form', async ({ page }) => {
 
   await expect(page.getByRole('textbox', { name: 'Say it.' })).toBeVisible()
 
-  await expect(page.getByRole('button', { name: 'Publish anonymously' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Preview privately' })).toBeVisible()
 })
 
 test('Spanish homepage renders post form', async ({ page }) => {
@@ -49,19 +49,19 @@ test('Spanish homepage renders post form', async ({ page }) => {
 
   await expect(page.getByRole('textbox', { name: 'Dilo.' })).toBeVisible()
 
-  await expect(page.getByRole('button', { name: 'Publicar anónimamente' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Previsualizar en privado' })).toBeVisible()
 })
 
 test('English homepage renders feed section', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('region', { name: 'Recent truths' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Sample truths' })).toBeVisible()
 })
 
 test('Spanish homepage renders feed section', async ({ page }) => {
   await page.goto('/es/')
 
-  await expect(page.getByRole('region', { name: 'Verdades recientes' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Verdades de ejemplo' })).toBeVisible()
 })
 
 test('English privacy page renders with correct title', async ({ page }) => {
@@ -90,4 +90,18 @@ test('Spanish terms page renders with correct title', async ({ page }) => {
   await page.goto('/es/terms')
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Términos de uso')
+})
+
+test('archive banner links to the portfolio in the current language', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.getByRole('link', { name: 'Visit santi020k.com', exact: true })).toHaveAttribute(
+    'href', 'https://santi020k.com/'
+  )
+
+  await page.goto('/es/')
+
+  await expect(page.getByRole('link', { name: 'Visitar santi020k.com', exact: true })).toHaveAttribute(
+    'href', 'https://santi020k.com/es/'
+  )
 })
