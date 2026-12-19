@@ -1,7 +1,7 @@
 {
   "name": "@unsaid/web",
   "version": "1.0.0",
-  "description": "Unsaid marketing and app frontend (Astro 6, Cloudflare Worker + assets).",
+  "description": "Unsaid marketing and app frontend (Astro 7, Cloudflare Worker + assets).",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -30,18 +30,18 @@
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "@unsaid/shared": "workspace:^",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/ts-plugin": "^1.11.1",
     "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.66.0",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
     "@santi020k/eslint-config-astro": "^1.6.0",
     "@santi020k/eslint-config-basic": "^1.6.0",
     "typescript": "^6.0.3",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   }
 }
