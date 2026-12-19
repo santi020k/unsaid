@@ -40,7 +40,7 @@ The displayed posts are samples. Your preview text stays in the browser.
 
 ## Run locally
 
-Use Node.js 22.23.4 or newer and pnpm 10.32.1.
+Use Node.js 22.23.4 or newer and pnpm 12.30.1.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -55,7 +55,7 @@ runs with the web workspace alone.
 
 ```sh
 pnpm --filter @unsaid/web exec playwright install chromium
-pnpm lint
+quality check
 pnpm check
 pnpm test
 pnpm build
@@ -63,11 +63,11 @@ pnpm build
 
 ## What the archive preserves
 
-| Path | Purpose |
-| --- | --- |
-| [`apps/web`](apps/web) | Static Astro and Tailwind CSS demo served by Cloudflare Workers. |
-| [`apps/api`](apps/api) | Original Hono service for public posting, with D1 storage, KV rate limits, Turnstile checks, and Workers AI integrations. |
-| [`packages/shared`](packages/shared) | Shared TypeScript types and content limits. |
+| Path                                 | Purpose                                                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [`apps/web`](apps/web)               | Static Astro and Tailwind CSS demo served by Cloudflare Workers.                                                          |
+| [`apps/api`](apps/api)               | Original Hono service for public posting, with D1 storage, KV rate limits, Turnstile checks, and Workers AI integrations. |
+| [`packages/shared`](packages/shared) | Shared TypeScript types and content limits.                                                                               |
 
 ### Publish the web demo
 

@@ -2,10 +2,13 @@
 
 This guide covers deploying Unsaid to Cloudflare from scratch. It assumes you have a Cloudflare account and the repo cloned locally.
 
-Ongoing production deploys should be automated:
+> The public site is now a static demo. Only the web Worker is deployed, and the API steps below are kept as project history.
 
-- GitHub Actions deploys the Astro frontend as a **Cloudflare Worker** (`pnpm turbo run deploy --filter=@unsaid/web`) after CI passes on `main`.
-- GitHub Actions applies D1 migrations and deploys `apps/api` after CI passes on `main`.
+Ongoing production deploys are automated:
+
+- `.github/workflows/deploy.yml` runs `quality deploy plan` on every push to `main`. The `deploy` section of `quality.yml` lists what the web Worker reads, so a commit that changes only the API, the tests, or the documentation deploys nothing.
+- When the web Worker changed, `quality deploy run --target web` builds it with Turborepo, publishes it with `wrangler deploy`, checks the live pages and `/release.json`, and records the deployment. The workflow then inspects the live social metadata.
+- Force a deployment, for example after rotating a secret, with the workflow's `force` input or `quality deploy run --target web --force`.
 - Manual steps below are only for first-time Cloudflare resources, secrets, and domains.
 
 ---
@@ -30,7 +33,7 @@ pnpm --filter @unsaid/api exec wrangler d1 create unsaid-db
 
 You'll get output like:
 
-```
+```text
 ✅ Successfully created DB 'unsaid-db'
 
 [[d1_databases]]
@@ -65,7 +68,7 @@ pnpm --filter @unsaid/api exec wrangler kv namespace create RATE_LIMIT
 
 Output:
 
-```
+```text
 ✅ Successfully created namespace RATE_LIMIT
 
 [[kv_namespaces]]
@@ -76,6 +79,7 @@ id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 Keep the `id` private. For local deploys, replace `REPLACE_WITH_YOUR_KV_ID` in `apps/api/wrangler.toml`. For GitHub Actions deploys, add it as the `CLOUDFLARE_KV_NAMESPACE_ID` repository secret.
 
 > Also create a preview namespace for local dev (optional):
+>
 > ```bash
 > pnpm --filter @unsaid/api exec wrangler kv namespace create RATE_LIMIT --preview
 > # Add preview_id to wrangler.toml locally, or to GitHub as CLOUDFLARE_PREVIEW_KV_NAMESPACE_ID
@@ -119,7 +123,7 @@ This applies remote D1 migrations first, then deploys the Worker. If there are n
 
 After deploy, Wrangler will print the Worker URL:
 
-```
+```text
 https://unsaid-api.<your-subdomain>.workers.dev
 ```
 
@@ -142,7 +146,7 @@ On push to `main`, the `deploy-web` job runs `pnpm turbo run deploy --filter=@un
 
 1. **Workers & Pages** → **Create** → follow **Import a repository** / **Workers Builds** for a Worker (not “Pages” static upload).
 2. Monorepo root: build command e.g. `pnpm install --frozen-lockfile && pnpm turbo run build --filter=@unsaid/web`, deploy command `pnpm --filter @unsaid/web exec wrangler deploy --config dist/server/wrangler.json`.
-3. Provide build-time env: `PUBLIC_API_URL`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=22`, `PNPM_VERSION=10.32.1` (match `packageManager`).
+3. Provide build-time env: `PUBLIC_API_URL`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=22`, `PNPM_VERSION=12.30.1` (match `packageManager`).
 
 See Astro’s [Cloudflare Workers deploy guide](https://docs.astro.build/en/guides/deploy/cloudflare/).
 
@@ -219,29 +223,30 @@ pnpm --filter @unsaid/web dev
 
 These are read when Astro builds (`astro build`), not at Worker runtime:
 
-| Variable | Required | Description |
-|---|---|---|
-| `PUBLIC_API_URL` | Yes | Full URL of the Workers API |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Yes | Turnstile site key (public, safe to expose) |
-| `NODE_VERSION` | Recommended | Set to `22` in CI or dashboard; `.node-version` also pins this |
-| `PNPM_VERSION` | Recommended | Set to `10.32.1` to match `packageManager` |
+| Variable                    | Required    | Description                                                    |
+| --------------------------- | ----------- | -------------------------------------------------------------- |
+| `PUBLIC_API_URL`            | Yes         | Full URL of the Workers API                                    |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Yes         | Turnstile site key (public, safe to expose)                    |
+| `NODE_VERSION`              | Recommended | Set to `22` in CI or dashboard; `.node-version` also pins this |
+| `PNPM_VERSION`              | Recommended | Set to `12.30.1` to match `packageManager`                     |
 
 ### `apps/api` (Cloudflare Workers)
 
-| Variable | How to set | Description |
-|---|---|---|
-| `TURNSTILE_SECRET_KEY` | `wrangler secret put` | Turnstile secret (never commit) |
-| `ALLOWED_ORIGINS` | `wrangler.toml` / `.dev.vars` | Comma-separated permitted CORS origins |
-| `TURNSTILE_ALLOWED_HOSTNAMES` | `wrangler.toml` / `.dev.vars` | Comma-separated hostnames accepted from Turnstile verification |
-| `ENABLE_AUTO_TRANSLATION` | `wrangler.toml` / `.dev.vars` | Set to `true` only if public post text may be sent to the translation provider |
-| `DB` | `wrangler.toml` binding | D1 database binding |
-| `RATE_LIMIT` | `wrangler.toml` binding | KV namespace binding |
+| Variable                      | How to set                    | Description                                                                    |
+| ----------------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
+| `TURNSTILE_SECRET_KEY`        | `wrangler secret put`         | Turnstile secret (never commit)                                                |
+| `ALLOWED_ORIGINS`             | `wrangler.toml` / `.dev.vars` | Comma-separated permitted CORS origins                                         |
+| `TURNSTILE_ALLOWED_HOSTNAMES` | `wrangler.toml` / `.dev.vars` | Comma-separated hostnames accepted from Turnstile verification                 |
+| `ENABLE_AUTO_TRANSLATION`     | `wrangler.toml` / `.dev.vars` | Set to `true` only if public post text may be sent to the translation provider |
+| `DB`                          | `wrangler.toml` binding       | D1 database binding                                                            |
+| `RATE_LIMIT`                  | `wrangler.toml` binding       | KV namespace binding                                                           |
 
 ---
 
 ## CI/CD via GitHub Actions
 
 The `.github/workflows/ci.yml` workflow runs on every PR and push to `main`:
+
 - Lint + type-check
 - E2E + accessibility tests
 - Build (validates the Astro build succeeds)
@@ -256,14 +261,14 @@ The `.github/workflows/ci.yml` workflow runs on every PR and push to `main`:
 
 Add these GitHub repository secrets before relying on automated API deploys:
 
-| Secret | Purpose |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | Lets Wrangler apply D1 migrations and deploy the Worker |
-| `CLOUDFLARE_ACCOUNT_ID` | Required by Wrangler in non-interactive CI |
-| `CLOUDFLARE_D1_DATABASE_ID` | Injected into `wrangler.toml` during the deploy job |
-| `CLOUDFLARE_KV_NAMESPACE_ID` | Injected into `wrangler.toml` during the deploy job |
-| `CLOUDFLARE_PREVIEW_KV_NAMESPACE_ID` | Injected into `wrangler.toml` during the deploy job |
-| `TURNSTILE_SITE_KEY` | Used by the CI build for the public frontend Turnstile key |
+| Secret                               | Purpose                                                    |
+| ------------------------------------ | ---------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`               | Lets Wrangler apply D1 migrations and deploy the Worker    |
+| `CLOUDFLARE_ACCOUNT_ID`              | Required by Wrangler in non-interactive CI                 |
+| `CLOUDFLARE_D1_DATABASE_ID`          | Injected into `wrangler.toml` during the deploy job        |
+| `CLOUDFLARE_KV_NAMESPACE_ID`         | Injected into `wrangler.toml` during the deploy job        |
+| `CLOUDFLARE_PREVIEW_KV_NAMESPACE_ID` | Injected into `wrangler.toml` during the deploy job        |
+| `TURNSTILE_SITE_KEY`                 | Used by the CI build for the public frontend Turnstile key |
 
 Generate the Cloudflare token at dash.cloudflare.com → My Profile → API Tokens. Start with the "Edit Cloudflare Workers" template and make sure the token can deploy Workers and apply D1 migrations for this account.
 
@@ -277,7 +282,7 @@ If the project was set up as **Cloudflare Pages** with build output directory `a
 
 ### `wrangler.toml` IDs still have placeholder values
 
-```
+```text
 Error: D1 database "REPLACE_WITH_YOUR_D1_ID" not found
 ```
 
@@ -286,12 +291,14 @@ For local deploys, follow Steps 1–3 and replace the placeholder IDs in `apps/a
 ### CORS errors in the browser
 
 The API returns `403` or the browser blocks the request. Check:
+
 1. `ALLOWED_ORIGINS` in `apps/api/wrangler.toml` includes the exact site origin you load in the browser (no trailing slash), e.g. `https://unsaid.santi020k.com`
 2. `PUBLIC_API_URL` used when **building** the web app points to the correct API Worker URL
 
 ### Turnstile always fails in local dev
 
 Use the Turnstile test keys:
+
 - Site key: `1x00000000000000000000AA`
 - Secret: `1x0000000000000000000000000000000AA`
 
@@ -299,7 +306,7 @@ These always pass validation and are safe for local/staging.
 
 ### D1 table not found
 
-```
+```text
 no such table: posts
 ```
 

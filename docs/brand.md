@@ -11,6 +11,7 @@
 The platform exists for the uncomfortable, the obvious, the overlooked — truths that are fundamentally real but socially inconvenient to voice. It is anonymous by design, not as a gimmick, but as the only way to make that honesty possible.
 
 The brand should feel like:
+
 - A note slipped under a door at 2am
 - A thought you had in the shower that you knew was true but never said
 - Confrontational, but not cruel
@@ -20,14 +21,14 @@ The brand should feel like:
 
 ## Naming
 
-| | |
-|---|---|
-| **Product name** | Unsaid |
+|                    |                                                      |
+| ------------------ | ---------------------------------------------------- |
+| **Product name**   | Unsaid                                               |
 | **Capitalization** | Always "Unsaid" — never "UNSAID" or "unsaid" in copy |
-| **Taglines** | "The things everyone knows. The things nobody says." |
-| | "Anonymous. Always." |
-| | "No filter. No name. Just truth." |
-| **Domain** | unsaid.santi020k.com |
+| **Taglines**       | "The things everyone knows. The things nobody says." |
+|                    | "Anonymous. Always."                                 |
+|                    | "No filter. No name. Just truth."                    |
+| **Domain**         | unsaid.santi020k.com                                 |
 
 ---
 
@@ -37,21 +38,21 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 
 ### Palette
 
-| Role | Token | Hex | Usage |
-|---|---|---|---|
-| Page background | `bg-void` | `#0b0b0b` | The void. Every page background. |
-| Card / form surface | `bg-surface` | `#151515` | Cards, modals, inputs |
-| Raised surface | `bg-surface-raised` | `#1a1a1a` | Dropdowns, hover backgrounds |
-| Border | `border-border` | `#1f1f1f` | Dividers, card outlines |
-| Subtle border | `border-border-subtle` | `#181818` | Hairline separators |
-| Primary text | `text-text-primary` | `#f2ede6` | Body text, headings — warm off-white |
-| Secondary text | `text-text-muted` | `#6b7380` | Labels, metadata, placeholder |
-| Faint text | `text-text-faint` | `#3a3e45` | Placeholders, char counters |
-| **Brand accent** | `text-accent` | `#e8e000` | Electric yellow — CTAs, dots, highlights |
-| Accent hover | `text-accent-dim` | `#b3ae00` | Hover state of accent elements |
-| Accent glow | — | `rgba(232,224,0,0.12)` | Box-shadow on hover cards |
-| Error / danger | `text-danger` | `#ff4455` | Form errors, rate limit messages |
-| Success | `text-success` | `#00e676` | Confirmation states |
+| Role                | Token                  | Hex                    | Usage                                    |
+| ------------------- | ---------------------- | ---------------------- | ---------------------------------------- |
+| Page background     | `bg-void`              | `#0b0b0b`              | The void. Every page background.         |
+| Card / form surface | `bg-surface`           | `#151515`              | Cards, modals, inputs                    |
+| Raised surface      | `bg-surface-raised`    | `#1a1a1a`              | Dropdowns, hover backgrounds             |
+| Border              | `border-border`        | `#1f1f1f`              | Dividers, card outlines                  |
+| Subtle border       | `border-border-subtle` | `#181818`              | Hairline separators                      |
+| Primary text        | `text-text-primary`    | `#f2ede6`              | Body text, headings — warm off-white     |
+| Secondary text      | `text-text-muted`      | `#6b7380`              | Labels, metadata, placeholder            |
+| Faint text          | `text-text-faint`      | `#3a3e45`              | Placeholders, char counters              |
+| **Brand accent**    | `text-accent`          | `#e8e000`              | Electric yellow — CTAs, dots, highlights |
+| Accent hover        | `text-accent-dim`      | `#b3ae00`              | Hover state of accent elements           |
+| Accent glow         | —                      | `rgba(232,224,0,0.12)` | Box-shadow on hover cards                |
+| Error / danger      | `text-danger`          | `#ff4455`              | Form errors, rate limit messages         |
+| Success             | `text-success`         | `#00e676`              | Confirmation states                      |
 
 ### Color principles
 
@@ -67,23 +68,23 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 
 ### Typefaces
 
-| Role | Family | Weights | Source |
-|---|---|---|---|
-| **Display** | [Syne](https://fonts.google.com/specimen/Syne) | 700, 800 | Google Fonts |
-| **Body / UI** | [Geist](https://vercel.com/font) | 400, 500 | CDN (jsdelivr) |
-| **Post text / Mono** | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | 400, 500 | Google Fonts |
+| Role                 | Family                                               | Weights  | Source         |
+| -------------------- | ---------------------------------------------------- | -------- | -------------- |
+| **Display**          | [Syne](https://fonts.google.com/specimen/Syne)       | 700, 800 | Google Fonts   |
+| **Body / UI**        | [Geist](https://vercel.com/font)                     | 400, 500 | CDN (jsdelivr) |
+| **Post text / Mono** | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | 400, 500 | Google Fonts   |
 
 ### Usage
 
-| Context | Font | Weight | Class |
-|---|---|---|---|
-| Hero headline | Syne | 800 | `heading-display text-5xl` |
-| Section titles | Syne | 700 | `heading-display text-2xl` |
-| Navigation logo | Syne | 700 | `heading-display text-lg` |
-| Body / UI text | Geist | 400 | (default `font-sans`) |
-| Labels / metadata | Geist | 600 | `text-label` |
-| Post content | JetBrains Mono | 400 | `font-mono text-sm` |
-| Char counter / timestamps | JetBrains Mono | 400 | `text-xs font-mono` |
+| Context                   | Font           | Weight | Class                      |
+| ------------------------- | -------------- | ------ | -------------------------- |
+| Hero headline             | Syne           | 800    | `heading-display text-5xl` |
+| Section titles            | Syne           | 700    | `heading-display text-2xl` |
+| Navigation logo           | Syne           | 700    | `heading-display text-lg`  |
+| Body / UI text            | Geist          | 400    | (default `font-sans`)      |
+| Labels / metadata         | Geist          | 600    | `text-label`               |
+| Post content              | JetBrains Mono | 400    | `font-mono text-sm`        |
+| Char counter / timestamps | JetBrains Mono | 400    | `text-xs font-mono`        |
 
 ### Typography principles
 
@@ -98,14 +99,14 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 
 ### Principles
 
-| Principle | In practice |
-|---|---|
-| **Direct** | "Share a truth" not "Share your story with the world" |
-| **Economical** | One sentence where three would do. Cut the second and third. |
-| **Declarative** | Statements, not questions. "Anonymous. Always." not "Are you anonymous?" |
-| **No exclamation marks** | Ever. They betray the seriousness of the content. |
-| **Honest about limits** | Error messages tell the truth: "Daily limit reached. Come back tomorrow." not "You've exceeded your quota." |
-| **No corporate language** | "No bullshit." is in the footer. Mean it. |
+| Principle                 | In practice                                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Direct**                | "Share a truth" not "Share your story with the world"                                                       |
+| **Economical**            | One sentence where three would do. Cut the second and third.                                                |
+| **Declarative**           | Statements, not questions. "Anonymous. Always." not "Are you anonymous?"                                    |
+| **No exclamation marks**  | Ever. They betray the seriousness of the content.                                                           |
+| **Honest about limits**   | Error messages tell the truth: "Daily limit reached. Come back tomorrow." not "You've exceeded your quota." |
+| **No corporate language** | "No bullshit." is in the footer. Mean it.                                                                   |
 
 ### Vocabulary to use
 
@@ -127,14 +128,14 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 
 ### Error message examples
 
-| Situation | Copy |
-|---|---|
-| Rate limit hit | "Daily limit reached. Come back tomorrow." |
-| CAPTCHA failed | "CAPTCHA failed. Please try again." |
-| Too short | "Too short. Say a bit more." |
-| Too long | "Too long. Keep it tight." |
-| Generic server error | "Something went wrong. Try again." |
-| Empty feed | "No truths yet. Be the first." |
+| Situation            | Copy                                       |
+| -------------------- | ------------------------------------------ |
+| Rate limit hit       | "Daily limit reached. Come back tomorrow." |
+| CAPTCHA failed       | "CAPTCHA failed. Please try again."        |
+| Too short            | "Too short. Say a bit more."               |
+| Too long             | "Too long. Keep it tight."                 |
+| Generic server error | "Something went wrong. Try again."         |
+| Empty feed           | "No truths yet. Be the first."             |
 
 ---
 
@@ -160,10 +161,10 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 
 #### Buttons
 
-| Variant | Background | Text | Border |
-|---|---|---|---|
-| Primary (`btn-primary`) | `#e8e000` (accent) | `#0b0b0b` (void) | none |
-| Ghost (`btn-ghost`) | transparent | muted | `border-border` |
+| Variant                 | Background         | Text             | Border          |
+| ----------------------- | ------------------ | ---------------- | --------------- |
+| Primary (`btn-primary`) | `#e8e000` (accent) | `#0b0b0b` (void) | none            |
+| Ghost (`btn-ghost`)     | transparent        | muted            | `border-border` |
 
 - Shape: fully rounded pill (`border-radius: 9999px`)
 - No shadows on buttons
@@ -220,4 +221,4 @@ All colors are defined as CSS custom properties in `apps/web/src/styles/partials
 - Not a confessional app (Whisper, Secret) — those are about personal secrets. Unsaid is about shared, universal truths.
 - Not a debate platform — there are no comments, no reactions, no up/down votes.
 - Not minimalist for aesthetic reasons — minimalism here serves anonymity. Less UI means less identity.
-- Not aggressive or edgy for shock value — the truths should be uncomfortable because they're *true*, not because they're controversial.
+- Not aggressive or edgy for shock value — the truths should be uncomfortable because they're _true_, not because they're controversial.

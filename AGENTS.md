@@ -10,11 +10,11 @@ This file gives AI agents full context for working on this codebase. Read it ent
 
 **Before marking any task complete**, run the `code-standards` skill:
 
-```
+```text
 /code-standards
 ```
 
-This skill verifies ESLint, TypeScript, formatting, import order, and all project-specific conventions. A task is not done until `pnpm lint` and `pnpm check` both pass with no new errors.
+This skill verifies Pawl, TypeScript, formatting, import order, and all project-specific conventions. A task is not done until `quality check` (or `pnpm lint` and `pnpm check`) passes with no new errors.
 
 ---
 
@@ -23,6 +23,7 @@ This skill verifies ESLint, TypeScript, formatting, import order, and all projec
 **Unsaid** is an anonymous truth-sharing platform. Users post short, honest observations about life — no accounts, no tracking. The stack is entirely Cloudflare-native.
 
 Key constraints that must never be violated:
+
 - **No authentication.** Zero user accounts, zero sessions, zero cookies for identity.
 - **CAPTCHA on every post.** Cloudflare Turnstile token must be validated server-side before inserting a record.
 - **Rate limiting.** Max 3 posts per IP per calendar day, enforced via Cloudflare KV.
@@ -33,7 +34,7 @@ Key constraints that must never be violated:
 
 ## Architecture
 
-```
+```text
 apps/web   →  Astro 7 + Tailwind v4  →  Cloudflare Worker + static assets (SSR via @astrojs/cloudflare)
 apps/api   →  Hono 4               →  Cloudflare Workers (wrangler deploy)
 packages/shared  →  TypeScript types used by both apps (Post, CreatePostBody, etc.)
@@ -45,38 +46,38 @@ The frontend SSR-fetches the initial post list at request time. If that fetch fa
 
 ## Tech stack (exact versions)
 
-| Tool | Version | Notes |
-|---|---|---|
-| Node.js | ≥ 22.12 | See `.node-version` |
-| pnpm | 10.32.1 | Pinned in `packageManager` field |
-| Turborepo | ^2.10.x | Task orchestration |
-| Astro | ^7.2.x | `output: 'server'` mode |
-| `@astrojs/cloudflare` | ^14.x | Adapter for Cloudflare Workers (not legacy Pages static hosting) |
-| Tailwind CSS | ^4.x | v4 syntax — `@theme`, `@utility`, not `theme.extend` |
-| Hono | ^4.13.x | Cloudflare Workers framework |
-| Wrangler | ^4.125.x | CF Workers CLI |
-| TypeScript | ^6.x | Strictest mode |
-| ESLint | ^10.x | Flat config only |
-| `@santi020k/eslint-config-basic` | ^1.6.x | Always use this — never configure ESLint from scratch |
+| Tool         | Version   | Notes                                                                              |
+| ------------ | --------- | ---------------------------------------------------------------------------------- |
+| Node.js      | ≥ 22.23.4 | See `.node-version`                                                                |
+| pnpm         | 12.30.1   | Pinned in `packageManager` field                                                   |
+| Turborepo    | ^2.10.x   | Task orchestration                                                                 |
+| Astro        | ^7.2.x    | `output: 'server'` mode                                                            |
+| Tailwind CSS | ^4.x      | v4 syntax — `@theme`, `@utility`, not `theme.extend`                               |
+| Hono         | ^4.13.x   | Cloudflare Workers framework                                                       |
+| Wrangler     | ^4.125.x  | CF Workers CLI                                                                     |
+| TypeScript   | ^6.x      | Strictest mode                                                                     |
+| Quality      | 4.1.0     | `quality check` runs every checker; pinned in `.quality-version`                   |
+| Pawl         | 1.0.0     | Lint and format with `pawl check` and `pawl fix`. Change rules in `pawl.config.ts` |
+| Tilde        | 1.1.0     | Spell check with `tilde check`. Accept a word with `pnpm exec tilde ignore <word>` |
 
 ---
 
 ## Key files
 
-| File | Purpose |
-|---|---|
-| `apps/web/src/site.config.ts` | Brand constants, API URL, Turnstile site key, locale defaults |
-| `apps/web/src/i18n/ui.ts` | All user-facing strings for `en` and `es` |
-| `apps/web/src/i18n/utils.ts` | `useTranslations(locale)` — returns a `t(key)` function |
-| `apps/web/src/styles/partials/tokens.css` | All `@theme` design tokens — colors, fonts, radii, shadows |
+| File                                         | Purpose                                                                |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| `apps/web/src/site.config.ts`                | Brand constants, API URL, Turnstile site key, locale defaults          |
+| `apps/web/src/i18n/ui.ts`                    | All user-facing strings for `en` and `es`                              |
+| `apps/web/src/i18n/utils.ts`                 | `useTranslations(locale)` — returns a `t(key)` function                |
+| `apps/web/src/styles/partials/tokens.css`    | All `@theme` design tokens — colors, fonts, radii, shadows             |
 | `apps/web/src/styles/partials/utilities.css` | All `@utility` blocks — never repeat raw Tailwind classes in templates |
-| `apps/api/src/types.ts` | `Bindings` type for D1, KV, env vars |
-| `apps/api/src/middleware/rateLimiter.ts` | IP-based rate limiting via KV |
-| `apps/api/src/middleware/turnstile.ts` | Turnstile token verification |
-| `apps/api/src/routes/posts.ts` | GET (paginated) and POST (with CAPTCHA + rate limit) |
-| `apps/api/schema.sql` | D1 schema — run once per environment |
-| `apps/api/wrangler.toml` | Workers config — D1 and KV IDs must be filled in before deploy |
-| `packages/shared/src/index.ts` | Shared TypeScript types and constants |
+| `apps/api/src/types.ts`                      | `Bindings` type for D1, KV, env vars                                   |
+| `apps/api/src/middleware/rateLimiter.ts`     | IP-based rate limiting via KV                                          |
+| `apps/api/src/middleware/turnstile.ts`       | Turnstile token verification                                           |
+| `apps/api/src/routes/posts.ts`               | GET (paginated) and POST (with CAPTCHA + rate limit)                   |
+| `apps/api/schema.sql`                        | D1 schema — run once per environment                                   |
+| `apps/api/wrangler.toml`                     | Workers config — D1 and KV IDs must be filled in before deploy         |
+| `packages/shared/src/index.ts`               | Shared TypeScript types and constants                                  |
 
 ---
 
@@ -87,9 +88,11 @@ Always work from the repo root:
 ```bash
 pnpm dev              # Start web (4321) + api (8787) concurrently
 pnpm build            # Full production build via Turbo
-pnpm lint             # ESLint all workspaces
+pnpm lint             # Pawl on the whole repository (pnpm fix applies fixes)
 pnpm check            # TypeScript type-check all workspaces
-pnpm spellcheck       # cspell on .md and .json files
+pnpm lint:spell       # Tilde spell check
+quality check         # every checker: Pawl, Tilde, Knip, Astro check, Astro Doctor, OG audit, actionlint
+pnpm commit           # Commitprompt, Conventional Commit messages
 pnpm knip             # Unused code/deps detection
 
 # Per-workspace
@@ -114,7 +117,7 @@ pnpm --filter @unsaid/api exec wrangler deploy
 - **Type imports.** Use `import type { Foo }` for type-only imports.
 - **No barrel re-exports** unless the package is `packages/shared`.
 - **No `any`.** If the linter warns about `any`, use a proper type or `unknown` + a type guard.
-- **Conventional Commits.** All commits must follow `type(scope): description` — enforced by `commit-msg` hook.
+- **Conventional Commits.** All commits must follow `type(scope): description` — enforced by the `commit-msg` hook (`quality commit check`) and the PR title workflow.
 
 ### Astro components
 
@@ -173,7 +176,7 @@ import type { Bindings } from '../types.js'
 
 const myRoute = new Hono<{ Bindings: Bindings }>()
 
-myRoute.get('/', async (c) => {
+myRoute.get('/', async c => {
   // ...
   return c.json({ data: result })
 })
@@ -204,29 +207,29 @@ All tokens are in `apps/web/src/styles/partials/tokens.css`.
 
 ### Key colors
 
-| Token | Value | Use |
-|---|---|---|
-| `bg-void` | `#0b0b0b` | Page background |
-| `bg-surface` | `#151515` | Cards, forms |
-| `text-text-primary` | `#f2ede6` | Body text |
-| `text-text-muted` | `#6b7380` | Secondary text |
-| `text-accent` | `#e8e000` | Brand accent (yellow) |
-| `text-danger` | `#ff4455` | Errors |
-| `text-success` | `#00e676` | Success states |
+| Token               | Value     | Use                   |
+| ------------------- | --------- | --------------------- |
+| `bg-void`           | `#0b0b0b` | Page background       |
+| `bg-surface`        | `#151515` | Cards, forms          |
+| `text-text-primary` | `#f2ede6` | Body text             |
+| `text-text-muted`   | `#6b7380` | Secondary text        |
+| `text-accent`       | `#e8e000` | Brand accent (yellow) |
+| `text-danger`       | `#ff4455` | Errors                |
+| `text-success`      | `#00e676` | Success states        |
 
 ### Key utility classes
 
-| Class | Defined in | Use |
-|---|---|---|
-| `btn-primary` | `utilities.css` | Yellow CTA button |
-| `btn-ghost` | `utilities.css` | Bordered secondary button |
-| `truth-card` | `utilities.css` | Static card surface |
-| `truth-card-interactive` | `utilities.css` | Card with hover glow |
-| `field-surface` | `utilities.css` | Textarea / input styling |
-| `section-shell` | `utilities.css` | Max-width centered section |
-| `heading-display` | `utilities.css` | Syne bold display text |
-| `text-label` | `utilities.css` | Small uppercase label |
-| `accent-dot` | `utilities.css` | Small yellow dot decorator |
+| Class                    | Defined in      | Use                        |
+| ------------------------ | --------------- | -------------------------- |
+| `btn-primary`            | `utilities.css` | Yellow CTA button          |
+| `btn-ghost`              | `utilities.css` | Bordered secondary button  |
+| `truth-card`             | `utilities.css` | Static card surface        |
+| `truth-card-interactive` | `utilities.css` | Card with hover glow       |
+| `field-surface`          | `utilities.css` | Textarea / input styling   |
+| `section-shell`          | `utilities.css` | Max-width centered section |
+| `heading-display`        | `utilities.css` | Syne bold display text     |
+| `text-label`             | `utilities.css` | Small uppercase label      |
+| `accent-dot`             | `utilities.css` | Small yellow dot decorator |
 
 ### Scroll-reveal
 
