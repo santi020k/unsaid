@@ -12,6 +12,10 @@ interface M2M100Output {
   translated_text: string
 }
 
+type TranslationAI = Pick<Ai, 'run'>
+
+type TranslationDatabase = Pick<D1Database, 'prepare'>
+
 type RunTranslate = (model: string, input: M2M100Input) => Promise<M2M100Output>
 
 const truncateGraphemes = (text: string, max: number): string => {
@@ -20,7 +24,7 @@ const truncateGraphemes = (text: string, max: number): string => {
   return [...seg.segment(text)].slice(0, max).map(s => s.segment).join('')
 }
 
-const translateWorkerAI = async (ai: Ai, text: string, from: Locale, to: Locale): Promise<string | null> => {
+const translateWorkerAI = async (ai: TranslationAI, text: string, from: Locale, to: Locale): Promise<string | null> => {
   if (from === to) return null
 
   try {
@@ -42,7 +46,11 @@ interface MirrorPostParams {
   sourceLocale: Locale
 }
 
-export const mirrorPostTranslation = async (ai: Ai, db: D1Database, params: MirrorPostParams): Promise<void> => {
+export const mirrorPostTranslation = async (
+  ai: TranslationAI,
+  db: TranslationDatabase,
+  params: MirrorPostParams
+): Promise<void> => {
   const targetLocale: Locale = params.sourceLocale === 'en' ? 'es' : 'en'
   const translated = await translateWorkerAI(ai, params.content, params.sourceLocale, targetLocale)
 
