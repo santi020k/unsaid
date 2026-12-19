@@ -40,7 +40,8 @@ test('English homepage has meta description', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-    'content', 'The things everyone knows. The things nobody says.'
+    'content',
+    'The things everyone knows. The things nobody says.'
   )
 })
 
@@ -63,11 +64,11 @@ test('English homepage has correct Open Graph tags', async ({ page }) => {
 
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')
 
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Unsaid')
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Anonymous truths — Unsaid')
 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${SITE_URL}/`)
 
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${SITE_URL}/banner.png`)
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${SITE_URL}/og/en.png`)
 
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US')
 })
@@ -87,7 +88,7 @@ test('pages have Twitter summary_large_image card', async ({ page }) => {
 
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
 
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', `${SITE_URL}/banner.png`)
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', `${SITE_URL}/og/en.png`)
 })
 
 // ── JSON-LD structured data ──────────────────────────────────────────────────

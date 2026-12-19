@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test'
 test('English homepage has correct title', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Unsaid')
+  await expect(page).toHaveTitle('Anonymous truths — Unsaid')
 })
 
 test('Spanish homepage has correct title', async ({ page }) => {
   await page.goto('/es/')
 
-  await expect(page).toHaveTitle('Unsaid')
+  await expect(page).toHaveTitle('Verdades anónimas — Unsaid')
 })
 
 test('English homepage renders hero section', async ({ page }) => {
@@ -96,12 +96,14 @@ test('archive banner links to the portfolio in the current language', async ({ p
   await page.goto('/')
 
   await expect(page.getByRole('link', { name: 'Visit santi020k.com', exact: true })).toHaveAttribute(
-    'href', 'https://santi020k.com/'
+    'href',
+    'https://santi020k.com/'
   )
 
   await page.goto('/es/')
 
   await expect(page.getByRole('link', { name: 'Visitar santi020k.com', exact: true })).toHaveAttribute(
-    'href', 'https://santi020k.com/es/'
+    'href',
+    'https://santi020k.com/es/'
   )
 })

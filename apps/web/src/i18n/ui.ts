@@ -7,7 +7,8 @@ export const ui = {
     'demo.sample_one': 'Sometimes a familiar routine is the easiest thing to mistake for a choice.',
     'demo.preview': 'Your private preview',
     'demo.javascript': 'Enable JavaScript to preview your own text.',
-    'demo.description': 'Archived AI experiment. Try writing a short observation. Your preview stays on this page and clears when you leave.',
+    'demo.description':
+      'Archived AI experiment. Try writing a short observation. Your preview stays on this page and clears when you leave.',
     'nav.home': 'Home',
     'nav.about': 'About',
     'nav.skip_to_content': 'Skip to main content',
@@ -15,6 +16,7 @@ export const ui = {
     'nav.lang': 'Español',
 
     'site.description': 'The things everyone knows. The things nobody says.',
+    'meta.home_title': 'Anonymous truths',
     'meta.og_image_alt': 'Unsaid — The things everyone knows. The things nobody says.',
 
     'hero.eyebrow': 'Anonymous. Always.',
@@ -36,7 +38,8 @@ export const ui = {
     'form.error.too_long': 'Too long. Keep it tight.',
 
     'about.title': 'What is Unsaid?',
-    'about.body': 'A space for the uncomfortable, the obvious, the overlooked. Anonymous by design. No accounts. No tracking.',
+    'about.body':
+      'A space for the uncomfortable, the obvious, the overlooked. Anonymous by design. No accounts. No tracking.',
 
     'footer.built_prefix': 'Built by',
     'footer.author': 'Santiago Molina',
@@ -110,7 +113,8 @@ export const ui = {
     'demo.sample_one': 'A veces es fácil confundir una rutina conocida con una decisión propia.',
     'demo.preview': 'Tu vista previa privada',
     'demo.javascript': 'Activa JavaScript para previsualizar tu texto.',
-    'demo.description': 'Experimento de IA archivado. Escribe una observación breve. La vista previa se queda en esta página y se borra cuando sales.',
+    'demo.description':
+      'Experimento de IA archivado. Escribe una observación breve. La vista previa se queda en esta página y se borra cuando sales.',
     'nav.home': 'Inicio',
     'nav.about': 'Acerca de',
     'nav.skip_to_content': 'Saltar al contenido principal',
@@ -118,6 +122,7 @@ export const ui = {
     'nav.lang': 'English',
 
     'site.description': 'Las cosas que todos saben. Las que nadie dice.',
+    'meta.home_title': 'Verdades anónimas',
     'meta.og_image_alt': 'Unsaid — Las cosas que todos saben. Las que nadie dice.',
 
     'hero.eyebrow': 'Anónimo. Siempre.',
@@ -180,7 +185,8 @@ export const ui = {
     'terms.service_title': 'El servicio',
     'terms.service_body': 'Unsaid es un experimento archivado con publicaciones de ejemplo y una vista previa privada.',
     'terms.content_title': 'Tu contenido',
-    'terms.content_body': 'Tu vista previa se queda en esta página. Evita escribir información confidencial o que te identifique.',
+    'terms.content_body':
+      'Tu vista previa se queda en esta página. Evita escribir información confidencial o que te identifique.',
     'terms.disclaimer_title': 'Exención de garantías',
     'terms.disclaimer_prefix': 'El servicio y el',
     'terms.disclaimer_project': 'código abierto',
