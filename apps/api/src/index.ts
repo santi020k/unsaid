@@ -19,10 +19,7 @@ const isHttpLoopbackOrigin = (origin: string): boolean => {
     const u = new URL(origin)
     const h = u.hostname.toLowerCase()
 
-    return (
-      u.protocol === 'http:' &&
-      (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1')
-    )
+    return u.protocol === 'http:' && (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1')
   } catch {
     return false
   }
@@ -33,10 +30,7 @@ const resolveCorsOrigin = (origin: string, c: Context<{ Bindings: Bindings }>): 
     return origin
   }
 
-  const allowedOrigins = [
-    ...parseOrigins(c.env.ALLOWED_ORIGINS),
-    ...parseOrigins(c.env.ALLOWED_ORIGIN)
-  ]
+  const allowedOrigins = [...parseOrigins(c.env.ALLOWED_ORIGINS), ...parseOrigins(c.env.ALLOWED_ORIGIN)]
 
   return allowedOrigins.includes(origin) ? origin : null
 }
@@ -44,7 +38,8 @@ const resolveCorsOrigin = (origin: string, c: Context<{ Bindings: Bindings }>): 
 app.use('*', logger())
 
 app.use(
-  '/api/*', cors({
+  '/api/*',
+  cors({
     origin: resolveCorsOrigin,
     allowMethods: ['GET', 'POST', 'OPTIONS'],
     allowHeaders: ['Content-Type'],

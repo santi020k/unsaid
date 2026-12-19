@@ -1,11 +1,8 @@
-/* eslint-disable camelcase -- Workers AI request/response fields use snake_case */
+import { POST_MAX_LENGTH } from '@unsaid/shared'
 import { describe, expect, it, vi } from 'vitest'
 
-import { mirrorPostTranslation } from './postTranslation.js'
-
 import type { Bindings } from '../types.js'
-
-import { POST_MAX_LENGTH } from '@unsaid/shared'
+import { mirrorPostTranslation } from './postTranslation.js'
 
 const captureInsert = () => {
   const bind = vi.fn(() => ({
@@ -31,7 +28,8 @@ describe('mirrorPostTranslation', () => {
     })
 
     expect(run).toHaveBeenCalledWith(
-      '@cf/meta/m2m100-1.2b', expect.objectContaining({
+      '@cf/meta/m2m100-1.2b',
+      expect.objectContaining({
         text: 'Hello world',
         source_lang: 'en',
         target_lang: 'es'

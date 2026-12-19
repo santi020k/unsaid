@@ -1,8 +1,7 @@
-import { ui, type UIKey } from './ui.js'
-
 import type { SupportedLocale } from '@/site.config.js'
+import { type UIKey, ui } from './ui.js'
 
-const normalizePathname = function (pathname: string): string {
+const normalizePathname = (pathname: string): string => {
   if (pathname === '/es' || pathname === '/es/') {
     return '/es/'
   }
@@ -17,7 +16,7 @@ const normalizePathname = function (pathname: string): string {
 /**
  * Resolves the English and Spanish URLs for the current logical page (for hreflang and the language switcher).
  */
-export const getLocalePaths = function (pathname: string): { en: string, es: string } {
+export const getLocalePaths = (pathname: string): { en: string; es: string } => {
   const p = normalizePathname(pathname)
 
   if (p === '/' || p === '/es' || p === '/es/') {
@@ -37,33 +36,24 @@ export const getLocalePaths = function (pathname: string): { en: string, es: str
   return { en: '/', es: '/es/' }
 }
 
-export const getAlternatePath = function (
-  locale: SupportedLocale,
-  pathname: string
-): string {
+export const getAlternatePath = (locale: SupportedLocale, pathname: string): string => {
   const paths = getLocalePaths(pathname)
 
   return locale === 'en' ? paths.es : paths.en
 }
 
-const getLocaleString = function (locale: SupportedLocale, key: UIKey): string {
+const getLocaleString = (locale: SupportedLocale, key: UIKey): string => {
   const table = locale === 'en' ? ui.en : ui.es
 
   // Reflect.get avoids `table[key]`, which eslint-plugin-security flags; key is UIKey (a closed set).
   return Reflect.get(table, key)
 }
 
-export const useTranslations = function (locale: SupportedLocale) {
-  return function t(
-    key: UIKey,
-    vars?: Record<string, string | number>
-  ): string {
+export const useTranslations = (locale: SupportedLocale) =>
+  function t(key: UIKey, vars?: Record<string, string | number>): string {
     const raw = getLocaleString(locale, key)
 
     if (!vars) return raw
 
-    return Object.entries(vars).reduce<string>(
-      (acc, [k, v]) => acc.replace(`{${k}}`, String(v)), raw
-    )
+    return Object.entries(vars).reduce<string>((acc, [k, v]) => acc.replace(`{${k}}`, String(v)), raw)
   }
-}

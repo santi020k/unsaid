@@ -1,9 +1,8 @@
 ---
+import { POST_MAX_LENGTH, POST_MIN_LENGTH } from '@unsaid/shared'
 import Button from '@/components/atoms/Button.astro'
-
 import { useTranslations } from '@/i18n/utils'
 import type { SupportedLocale } from '@/site.config'
-import { POST_MAX_LENGTH, POST_MIN_LENGTH } from '@unsaid/shared'
 
 interface Props {
   locale: SupportedLocale

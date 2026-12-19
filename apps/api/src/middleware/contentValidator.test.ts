@@ -1,20 +1,22 @@
 import { Hono } from 'hono'
 import { describe, expect, it, vi } from 'vitest'
-
-import { validateContent } from './contentValidator.js'
-
 import type { Bindings } from '../types.js'
+import { validateContent } from './contentValidator.js'
 
 const createApp = (bindings: Partial<Bindings> & Pick<Bindings, 'AI'>) => {
   const app = new Hono<{ Bindings: Bindings }>()
 
   app.post('/t', validateContent, c => c.json({ ok: true }))
 
-  return app.request('/t', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content: 'A real sentence about the weather.' })
-  }, bindings)
+  return app.request(
+    '/t',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: 'A real sentence about the weather.' })
+    },
+    bindings
+  )
 }
 
 describe('validateContent', () => {
@@ -67,14 +69,18 @@ describe('validateContent', () => {
 
     app.post('/t', validateContent, c => c.json({ ok: true }))
 
-    const res = await app.request('/t', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: '   ' })
-    }, {
-      AI: { run } as unknown as Bindings['AI'],
-      ENABLE_AI_VALIDATION: 'true'
-    })
+    const res = await app.request(
+      '/t',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: '   ' })
+      },
+      {
+        AI: { run } as unknown as Bindings['AI'],
+        ENABLE_AI_VALIDATION: 'true'
+      }
+    )
 
     expect(res.status).toBe(200)
 

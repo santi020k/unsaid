@@ -5,15 +5,16 @@ import { expect, test } from '@playwright/test'
 test('English page exposes skip link to main content', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('link', { name: 'Skip to main content' }))
-    .toHaveAttribute('href', '#main-content')
+  await expect(page.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content')
 })
 
 test('Spanish page exposes skip link to main content', async ({ page }) => {
   await page.goto('/es/')
 
-  await expect(page.getByRole('link', { name: 'Saltar al contenido principal' }))
-    .toHaveAttribute('href', '#main-content')
+  await expect(page.getByRole('link', { name: 'Saltar al contenido principal' })).toHaveAttribute(
+    'href',
+    '#main-content'
+  )
 })
 
 // ── Language switcher ────────────────────────────────────────────────────────
@@ -101,7 +102,10 @@ test('Spanish footer privacy link navigates to Spanish privacy page', async ({ p
 test('Spanish footer terms link navigates to Spanish terms page', async ({ page }) => {
   await page.goto('/es/')
 
-  await page.getByRole('navigation', { name: 'Información legal' }).getByRole('link', { name: 'Términos de uso' }).click()
+  await page
+    .getByRole('navigation', { name: 'Información legal' })
+    .getByRole('link', { name: 'Términos de uso' })
+    .click()
 
   await expect(page).toHaveURL(/\/es\/terms/)
 

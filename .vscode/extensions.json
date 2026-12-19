@@ -5,7 +5,8 @@
     "dbaeumer.vscode-eslint",
     "editorconfig.editorconfig",
     "streetsidesoftware.code-spell-checker",
-    "mrmlnc.vscode-json5"
+    "mrmlnc.vscode-json5",
+    "biomejs.biome"
   ],
   "unwantedRecommendations": ["hookyqr.beautify", "dbaeumer.jshint"]
 }

@@ -1,7 +1,6 @@
-import { expectNoUnexpectedAccessibilityViolations } from './helpers/accessibility'
-
 import type { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { expectNoUnexpectedAccessibilityViolations } from './helpers/accessibility'
 
 const withoutTurnstile = (builder: AxeBuilder) => builder.exclude('.cf-turnstile')
 
