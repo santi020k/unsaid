@@ -9,10 +9,8 @@
     "noUnusedParameters": true,
     "types": ["@cloudflare/workers-types"],
     "lib": ["ESNext"],
-    "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src/**/*", "vitest.config.ts", "wrangler.toml"],

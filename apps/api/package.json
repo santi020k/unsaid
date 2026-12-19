@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
-    "typescript": "catalog:",
+    "typescript-7": "catalog:",
     "vitest": "catalog:",
     "wrangler": "catalog:"
   },

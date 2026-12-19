@@ -1,4 +1,4 @@
-import { createMiddleware } from 'hono/factory'
+import { defineMiddleware } from 'hono/handler'
 
 import type { Bindings } from '../types.js'
 
@@ -27,7 +27,7 @@ const buildUserPrompt = (content: string): string =>
     '---'
   ].join('\n')
 
-export const validateContent = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+export const validateContent = defineMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (c.env.ENABLE_AI_VALIDATION !== 'true') {
     await next()
 
