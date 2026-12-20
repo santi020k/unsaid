@@ -56,7 +56,7 @@ The frontend SSR-fetches the initial post list at request time. If that fetch fa
 | Hono         | ^4.13.x   | Cloudflare Workers framework                                                       |
 | Wrangler     | ^4.125.x  | CF Workers CLI                                                                     |
 | TypeScript   | ^6.x      | Strictest mode                                                                     |
-| Quality      | 4.4.0     | `quality check` runs every checker; pinned in `.quality-version`                   |
+| Quality      | 4.5.0     | `quality check` runs every checker; pinned in `.quality-version`                   |
 | Pawl         | 1.0.0     | Lint and format with `pawl check` and `pawl fix`. Change rules in `pawl.config.ts` |
 | Tilde        | 1.1.0     | Spell check with `tilde check`. Accept a word with `pnpm exec tilde ignore <word>` |
 
