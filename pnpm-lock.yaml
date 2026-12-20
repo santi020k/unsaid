@@ -220,8 +220,11 @@ catalogs:
       specifier: 2.0.0
       version: 2.0.0
     '@santi020k/commitprompt':
-      specifier: 2.0.0
-      version: 2.0.0
+      specifier: 2.1.0
+      version: 2.1.0
+    '@santi020k/lumen-astro':
+      specifier: 6.1.0
+      version: 6.1.0
     '@santi020k/og':
       specifier: 2.0.1
       version: 2.0.1
@@ -232,8 +235,8 @@ catalogs:
       specifier: 1.0.0
       version: 1.0.0
     '@santi020k/quality':
-      specifier: 4.1.0
-      version: 4.1.0
+      specifier: 4.3.0
+      version: 4.3.0
     '@santi020k/tilde':
       specifier: 1.1.0
       version: 1.1.0
@@ -328,7 +331,7 @@ importers:
         version: 9.0.0(supports-color@10.2.2)
       '@santi020k/commitprompt':
         specifier: 'catalog:'
-        version: 2.0.0
+        version: 2.1.0
       '@santi020k/pawl':
         specifier: 'catalog:'
         version: 1.0.0(1be61f16fd298a2ec9e58b053d848851)
@@ -337,7 +340,7 @@ importers:
         version: 1.0.0
       '@santi020k/quality':
         specifier: 'catalog:'
-        version: 4.1.0
+        version: 4.3.0
       '@santi020k/tilde':
         specifier: 'catalog:'
         version: 1.1.0
@@ -423,6 +426,9 @@ importers:
       '@astrojs/sitemap':
         specifier: 'catalog:'
         version: 3.7.8
+      '@santi020k/lumen-astro':
+        specifier: 'catalog:'
+        version: 6.1.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1578,6 +1584,9 @@ packages:
     resolution: {integrity: sha512-ULFybW8p7UlTrihY7/sLKveJiVoSeyYPBqwn7JlwHyq2z/BJfm53MZXj5zNPsZHH6Rwbe4wFSdRXU507iRJPwg==}
     engines: {node: '>=22.19.0'}
 
+  '@lucide/icons@1.94.0':
+    resolution: {integrity: sha512-/WwuKuKFuzygV0fozlnOh7cpGu0+hV9yiEGrBtuEHnf+Cy8zVfJqMwIYyBIOnyFO3cMvQ/ZDuDJY0a4f97ZtAA==}
+
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
@@ -2157,8 +2166,8 @@ packages:
     engines: {node: ^22.22.3 || ^24.16.0 || >=26.3.0}
     hasBin: true
 
-  '@santi020k/commitprompt@2.0.0':
-    resolution: {integrity: sha512-oDQL6MjxhH6qehDiZazlrKzHZ7d2KQo32VXSB7NeEzqefhKx16fdUOnvc5pkaDGBowtqoLO+VDcNIHAj7clbXA==}
+  '@santi020k/commitprompt@2.1.0':
+    resolution: {integrity: sha512-mRfv2dbIJ5eR1hnMCK/zxuFdo6JMoCnlu1XwQPTeXBym5OPLjgf91BvKnZDUVLFeyCwMSMQ/yq+cjGN07Vkypg==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -2167,6 +2176,21 @@ packages:
     engines: {node: ^22.22.3 || ^24.16.0 || >=26.3.0}
     peerDependencies:
       eslint: ^10.0.0
+
+  '@santi020k/lumen-astro@6.1.0':
+    resolution: {integrity: sha512-S6TGEeAq5Wmo904b2b9yqt3VLdo70Uk7Q6qmNm2+wF7IyZihNjEx8rE33yQUmBXRhPBdjLP6anaAa+ApDiNtdQ==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      astro: '>=5'
+
+  '@santi020k/lumen-core@6.1.0':
+    resolution: {integrity: sha512-63t2jahGSF9m6np7P4o7MJwUCM2Lx9uyKbvYuBFtxwegV1kSwvyJVnFieoRvnInhvZI9RQMSchjaZHI7Ub3r6g==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@rive-app/canvas': ^2.44.0
+    peerDependenciesMeta:
+      '@rive-app/canvas':
+        optional: true
 
   '@santi020k/og@2.0.1':
     resolution: {integrity: sha512-YkXGcVV0JJ4/bk47GllTGsp5yAiNXtWiEyS/eYEJtFEGHuEr84aWRPnU9LmUfz6b0iMwQsNJUrl4Z2Jcc2DlBg==}
@@ -2357,35 +2381,35 @@ packages:
       typescript-eslint:
         optional: true
 
-  '@santi020k/quality-darwin-arm64@4.1.0':
-    resolution: {integrity: sha512-O8NEn+4O/gdH2fUTEvJUQfzvykeOSaROuhYet9sU9jdUHvewRifwJ71EaSLSn0Q+QudnPU/WuzrlNy2sIyqcig==}
+  '@santi020k/quality-darwin-arm64@4.3.0':
+    resolution: {integrity: sha512-TMjON3kPjJ5RGjm/yqBTX/JQYJK2nS/XLTOBWuD2opC/2yy12kgHmC7ccnTJTV3LzeGcPDc9DLxoMFr2BvThZw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@santi020k/quality-darwin-x64@4.1.0':
-    resolution: {integrity: sha512-M7tK2kZI+SfuNILArhxR5GAJ+FVCjg87wPdeX0PDxvBcA+bucCYZ2lCmCFu+crvuJTXbpyknes9gs5J1wFAiqg==}
+  '@santi020k/quality-darwin-x64@4.3.0':
+    resolution: {integrity: sha512-xvGKXUS1FrX4VMBy2zsqeneqM17ajOM9IrM3NJ0e/AUB2jgOYALlhVNu5J+l+xNhltE7pc6lMap+5yBgr4BN/A==}
     cpu: [x64]
     os: [darwin]
 
-  '@santi020k/quality-linux-arm64-gnu@4.1.0':
-    resolution: {integrity: sha512-4iXSQqRee7dgnZF/gOCz/Xt7g7pcMJnN7quu/cs7BPWQ/TGEwz3QFOyzzX3fExFxZySeTH7O1sNQYVA3VNAOkA==}
+  '@santi020k/quality-linux-arm64-gnu@4.3.0':
+    resolution: {integrity: sha512-F1c47XQmVadHsjgC9ch/xB8qQ48PSDGAelF2OB61yXzPpZ0yqMJ4OppR2A4PRPYyePkPTefTf84zTdW7svTnbw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-linux-x64-gnu@4.1.0':
-    resolution: {integrity: sha512-PqxKYseL5N8CpH4VvccEtjZ1i7DvRnCxInSSyf7H00JNn7gP+lZZCoQhElquerNMguewRfQlj/qICFSUGmZLxg==}
+  '@santi020k/quality-linux-x64-gnu@4.3.0':
+    resolution: {integrity: sha512-vLJ1lXgZHwafEt2d0qpuvSKtl/4TDnprx7RWlhM95UswfPIxZeH1Q5TEVuiI3Nb7qClZUQvqITdSSY/VlByH0w==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-win32-x64@4.1.0':
-    resolution: {integrity: sha512-8QQzbcpbnfvR05249jXZGOdXM4Jnq1MxHtTkO5gHt6CH5Yl8GB5DNS53nAjw43AWPRpClE47SsTDXtFv7lIoBQ==}
+  '@santi020k/quality-win32-x64@4.3.0':
+    resolution: {integrity: sha512-xVFNddoOqhrVNpkWeIkJ5yWo0bSlrtZINfdlyjdYoV39fcpsh/LctiMHuX0PCXohL1L32UigY9+YKUmKU2KJlQ==}
     cpu: [x64]
     os: [win32]
 
-  '@santi020k/quality@4.1.0':
-    resolution: {integrity: sha512-GCX4b0xOFP9IaINtXjW0Q5MFPgslMbbShemCKNskllCOqPublMjGjsnGXmq/6DWkFaMY5mzZOmxAjApVNs0SLQ==}
+  '@santi020k/quality@4.3.0':
+    resolution: {integrity: sha512-Y4sPur6fXZLxHfv3tWOD9JineD1b4qVE0YMZKZi2u9z2ViP2LKL2xiP4hsnXWXzalLSfrsmbxuRoOP5TBBRW9w==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -4027,6 +4051,9 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
+  libphonenumber-js@1.13.19:
+    resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
+
   lighthouse-logger@2.0.2:
     resolution: {integrity: sha512-vWl2+u5jgOQuZR55Z1WM0XDdrJT6mzMP8zHUct7xTlWhuQs+eV0g+QL0RQdFjT54zVmbhLCP8vIVpy1wGn/gCg==}
 
@@ -5208,6 +5235,9 @@ packages:
         optional: true
       uploadthing:
         optional: true
+
+  uqr@0.1.3:
+    resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
@@ -6542,6 +6572,8 @@ snapshots:
       - utf-8-validate
       - yauzl
 
+  '@lucide/icons@1.94.0': {}
+
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:
       '@emnapi/core': 2.0.0-beta.3
@@ -6905,7 +6937,7 @@ snapshots:
       - tsrs
       - typescript-eslint
 
-  '@santi020k/commitprompt@2.0.0':
+  '@santi020k/commitprompt@2.1.0':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/config-validator': 21.3.0
@@ -6946,6 +6978,19 @@ snapshots:
       - typescript-eslint
     optional: true
 
+  '@santi020k/lumen-astro@6.1.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@santi020k/lumen-core': 6.1.0
+      astro: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      uqr: 0.1.3
+    transitivePeerDependencies:
+      - '@rive-app/canvas'
+
+  '@santi020k/lumen-core@6.1.0':
+    dependencies:
+      '@lucide/icons': 1.94.0
+      libphonenumber-js: 1.13.19
+
   '@santi020k/og@2.0.1(@types/node@26.6.12)':
     dependencies:
       '@fontsource-variable/inter': 5.3.2
@@ -6980,28 +7025,28 @@ snapshots:
       prettier: 3.10.2
       typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
 
-  '@santi020k/quality-darwin-arm64@4.1.0':
+  '@santi020k/quality-darwin-arm64@4.3.0':
     optional: true
 
-  '@santi020k/quality-darwin-x64@4.1.0':
+  '@santi020k/quality-darwin-x64@4.3.0':
     optional: true
 
-  '@santi020k/quality-linux-arm64-gnu@4.1.0':
+  '@santi020k/quality-linux-arm64-gnu@4.3.0':
     optional: true
 
-  '@santi020k/quality-linux-x64-gnu@4.1.0':
+  '@santi020k/quality-linux-x64-gnu@4.3.0':
     optional: true
 
-  '@santi020k/quality-win32-x64@4.1.0':
+  '@santi020k/quality-win32-x64@4.3.0':
     optional: true
 
-  '@santi020k/quality@4.1.0':
+  '@santi020k/quality@4.3.0':
     optionalDependencies:
-      '@santi020k/quality-darwin-arm64': 4.1.0
-      '@santi020k/quality-darwin-x64': 4.1.0
-      '@santi020k/quality-linux-arm64-gnu': 4.1.0
-      '@santi020k/quality-linux-x64-gnu': 4.1.0
-      '@santi020k/quality-win32-x64': 4.1.0
+      '@santi020k/quality-darwin-arm64': 4.3.0
+      '@santi020k/quality-darwin-x64': 4.3.0
+      '@santi020k/quality-linux-arm64-gnu': 4.3.0
+      '@santi020k/quality-linux-x64-gnu': 4.3.0
+      '@santi020k/quality-win32-x64': 4.3.0
 
   '@santi020k/tilde-darwin-arm64@1.1.0':
     optional: true
@@ -8892,6 +8937,8 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
+  libphonenumber-js@1.13.19: {}
+
   lighthouse-logger@2.0.2(supports-color@10.2.2):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
@@ -10361,6 +10408,8 @@ snapshots:
       node-fetch-native: 1.6.7
       ofetch: 1.5.1
       ufo: 1.6.4
+
+  uqr@0.1.3: {}
 
   uri-js@4.4.1:
     dependencies:

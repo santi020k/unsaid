@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "catalog:",
+    "@santi020k/lumen-astro": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@unsaid/shared": "workspace:^",
     "astro": "catalog:",

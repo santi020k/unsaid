@@ -23,14 +23,19 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: ./.github/actions/setup-quality
+      - uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+      - name: Check the release plan
+        run: |
+          quality release sync --check
+          quality release status --format markdown >> "$GITHUB_STEP_SUMMARY"
 
       # Offline: compares the repository with the tool versions this Quality release recommends.
       - name: Check santi020k tool versions
         run: quality stack check
 
-      - uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+      - uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .node-version
           task-cache-path: .turbo/cache
           task-cache-key: ci

@@ -25,6 +25,7 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
+    "changeset": "quality release add",
     "check": "turbo run check",
     "commit": "commitprompt",
     "deploy": "pnpm run deploy:web",
@@ -35,8 +36,10 @@
     "knip": "knip",
     "lint": "pawl check",
     "lint:spell": "tilde check",
+    "release:status": "quality release status",
     "test": "turbo run test",
-    "verify": "quality check"
+    "verify": "quality check",
+    "version-packages": "quality release version"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

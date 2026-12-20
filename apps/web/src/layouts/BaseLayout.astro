@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions'
 
+import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+
 import TablerIcon from '@/components/atoms/TablerIcon.astro'
 
 import '@/styles/global.css'
@@ -106,9 +108,9 @@ const footerLegalLinks = [
     <slot name="head" />
   </head>
   <body>
-    <a href="#main-content" class="skip-link" transition:persist="layout-skip">
+    <SkipLink href="#main-content" class="skip-link" transition:persist="layout-skip">
       {t('nav.skip_to_content')}
-    </a>
+    </SkipLink>
 
     <aside class="archive-notice" aria-label={t('archive.label')}>
       <p>{t('archive.notice')}</p>

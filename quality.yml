@@ -72,6 +72,12 @@ tasks:
     parser: santi-og-json
 # .github/workflows/deploy.yml plans and deploys the web Worker when it changed since its last deployment.
 # The API Worker is kept as project history and has no target.
+# Private applications use change files and version PRs. Deployment remains a separate workflow.
+release:
+  repository: santi020k/unsaid
+  checks: [ci.yml, pr-title.yml]
+  workspace:
+    private: true
 deploy:
   ignore:
     - apps/web/tests
@@ -114,6 +120,11 @@ hooks:
         command: quality
         args: [commit, check]
         pass_hook_args: true
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
       - name: Type-check the apps

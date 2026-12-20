@@ -39,7 +39,7 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
-      - uses: ./.github/actions/setup-quality
+      - uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
       - name: Find what changed since the last deployment
         id: plan
         env:
@@ -69,9 +69,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/setup-quality
-      - uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+      - uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+      - uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .node-version
           install-filter: "@unsaid/web..."
           task-cache-path: .turbo/cache
@@ -105,7 +106,7 @@ jobs:
           sparse-checkout-cone-mode: false
       # The deploy job waited until the site served this commit. Every page in the sitemap is
       # checked, and a warning fails the job like an error.
-      - uses: santi020k/quality/actions/inspect-metadata@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+      - uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
           urls: https://unsaid.santi020k.com/
           sitemap: true
