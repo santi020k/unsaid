@@ -9,8 +9,8 @@ const config: KnipConfig = {
     },
     'apps/web': {
       entry: ['src/pages/**/*.astro', 'package.json', 'og.config.mjs'],
-      project: ['src/**/*.{ts,astro}', 'tests/**/*.ts'],
-      ignoreDependencies: ['tailwindcss', '@santi020k/astro-doctor']
+      project: ['src/**/*.{ts,astro,css}', 'tests/**/*.ts'],
+      ignoreDependencies: ['@santi020k/astro-doctor']
     },
     'apps/api': {
       entry: ['wrangler.toml'],
