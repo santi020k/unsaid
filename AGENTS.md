@@ -36,7 +36,7 @@ Key constraints that must never be violated:
 
 ```text
 apps/web   →  Astro 7 + Tailwind v4  →  Cloudflare Worker + static assets (SSR via @astrojs/cloudflare)
-apps/api   →  Hono 4               →  Cloudflare Workers (wrangler deploy)
+apps/api   →  Hono 5               →  Cloudflare Workers (wrangler deploy)
 packages/shared  →  TypeScript types used by both apps (Post, CreatePostBody, etc.)
 ```
 
@@ -53,12 +53,15 @@ The frontend SSR-fetches the initial post list at request time. If that fetch fa
 | Turborepo    | ^2.10.x   | Task orchestration                                                                 |
 | Astro        | ^7.2.x    | `output: 'server'` mode                                                            |
 | Tailwind CSS | ^4.x      | v4 syntax — `@theme`, `@utility`, not `theme.extend`                               |
-| Hono         | ^4.13.x   | Cloudflare Workers framework                                                       |
+| Hono         | ^5.0.x    | Cloudflare Workers framework                                                       |
 | Wrangler     | ^4.125.x  | CF Workers CLI                                                                     |
-| TypeScript   | ^6.x      | Strictest mode                                                                     |
+| TypeScript   | ^7.1.x    | Strictest mode; see the note below                                                 |
 | Quality      | 4.5.0     | `quality check` runs every checker; pinned in `.quality-version`                   |
 | Pawl         | 1.0.0     | Lint and format with `pawl check` and `pawl fix`. Change rules in `pawl.config.ts` |
 | Tilde        | 1.1.0     | Spell check with `tilde check`. Accept a word with `pnpm exec tilde ignore <word>` |
+
+`tsc` is TypeScript 7 (`typescript-7` in the catalog). It has no JavaScript API, so `typescript` resolves to
+Microsoft's TypeScript 6 package for `astro check` and typescript-eslint. Drop the alias once those tools support 7.
 
 ---
 

@@ -34,7 +34,7 @@ Key constraints that must never be violated:
 
 ```text
 apps/web   →  Astro 7 + Tailwind v4  →  static build served by a Cloudflare Worker (assets only)
-apps/api   →  Hono 4               →  Cloudflare Workers (wrangler deploy)
+apps/api   →  Hono 5               →  Cloudflare Workers (wrangler deploy)
 packages/shared  →  TypeScript types used by both apps (Post, CreatePostBody, etc.)
 ```
 

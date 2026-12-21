@@ -1,8 +1,8 @@
 import { DAILY_LIMIT } from '@unsaid/shared'
-import { createMiddleware } from 'hono/factory'
+import { defineMiddleware } from 'hono/handler'
 import type { Bindings } from '../types.js'
 
-export const rateLimiter = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+export const rateLimiter = defineMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (c.env.DISABLE_POST_RATE_LIMIT === 'true') {
     await next()
 

@@ -1,4 +1,4 @@
-import { createMiddleware } from 'hono/factory'
+import { defineMiddleware } from 'hono/handler'
 
 import type { Bindings } from '../types.js'
 
@@ -46,7 +46,7 @@ const isLocalRequest = (host: string | undefined): boolean => {
   return hostname ? LOCAL_TEST_HOSTS.has(hostname) : false
 }
 
-export const validateTurnstile = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+export const validateTurnstile = defineMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   let body: { captchaToken?: unknown }
 
   try {
