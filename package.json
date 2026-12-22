@@ -50,22 +50,12 @@
     "@santi020k/pawl-policy": "catalog:",
     "@santi020k/quality": "catalog:",
     "@santi020k/tilde": "catalog:",
-    "@vitest/eslint-plugin": "catalog:",
     "eslint": "catalog:",
-    "eslint-plugin-astro": "catalog:",
-    "eslint-plugin-better-tailwindcss": "catalog:",
-    "eslint-plugin-hono": "catalog:",
-    "eslint-plugin-jsonc": "catalog:",
     "eslint-plugin-no-only-tests": "catalog:",
-    "eslint-plugin-playwright": "catalog:",
-    "eslint-plugin-pnpm": "catalog:",
     "eslint-plugin-unused-imports": "catalog:",
-    "eslint-plugin-yml": "catalog:",
-    "eslint-plugin-zod": "catalog:",
     "knip": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:",
-    "typescript-eslint": "catalog:"
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@12.30.1",
   "engines": {

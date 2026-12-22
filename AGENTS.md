@@ -57,7 +57,7 @@ The frontend SSR-fetches the initial post list at request time. If that fetch fa
 | Wrangler     | ^4.125.x  | CF Workers CLI                                                                     |
 | TypeScript   | ^7.1.x    | Strictest mode; see the note below                                                 |
 | Quality      | 4.5.0     | `quality check` runs every checker; pinned in `.quality-version`                   |
-| Pawl         | 1.0.0     | Lint and format with `pawl check` and `pawl fix`. Change rules in `pawl.config.ts` |
+| Pawl         | 1.1.0     | Lint and format with `pawl check` and `pawl fix`. Change rules in `pawl.config.ts` |
 | Tilde        | 1.1.0     | Spell check with `tilde check`. Accept a word with `pnpm exec tilde ignore <word>` |
 
 `tsc` is TypeScript 7 (`typescript-7` in the catalog). It has no JavaScript API, so `typescript` resolves to

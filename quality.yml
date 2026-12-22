@@ -129,6 +129,27 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Type-check the apps
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Verify release versions
+        command: quality
+        args: [release, sync, --check]
+      - name: Check the repository and build the web app
+        command: quality
+        args: [check, --require-checks, --fail-fast]
+      - name: Type-check every workspace
         command: pnpm
         args: [run, check]
+      - name: Check the Worker bundle without uploading
+        command: pnpm
+        args: [--dir, apps/web, exec, wrangler, deploy, --dry-run]
+      - name: Ensure Playwright has Chromium
+        command: pnpm
+        args: [--dir, apps/web, exec, playwright, install, chromium]
+      - name: Test every workspace including the web app in Chromium
+        command: env
+        args: [CI=true, pnpm, run, test]
