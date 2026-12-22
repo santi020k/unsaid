@@ -12,12 +12,12 @@ minimumReleaseAgeExclude:
   - "@santi020k/pawl-policy@1.1.0"
   - "@santi020k/pawl-eslint@1.1.0"
   - "@cloudflare/workers-types@5.20261217.1"
-  - "@santi020k/quality-darwin-arm64@4.5.0"
-  - "@santi020k/quality-darwin-x64@4.5.0"
-  - "@santi020k/quality-linux-arm64-gnu@4.5.0"
-  - "@santi020k/quality-linux-x64-gnu@4.5.0"
-  - "@santi020k/quality-win32-x64@4.5.0"
-  - "@santi020k/quality@4.5.0"
+  - "@santi020k/quality-darwin-arm64@4.5.1"
+  - "@santi020k/quality-darwin-x64@4.5.1"
+  - "@santi020k/quality-linux-arm64-gnu@4.5.1"
+  - "@santi020k/quality-linux-x64-gnu@4.5.1"
+  - "@santi020k/quality-win32-x64@4.5.1"
+  - "@santi020k/quality@4.5.1"
   - "@santi020k/commitprompt@2.1.0"
 
 allowBuilds:
@@ -49,7 +49,7 @@ catalog:
   "@santi020k/og": 2.0.1
   "@santi020k/pawl": 1.1.0
   "@santi020k/pawl-policy": 1.1.0
-  "@santi020k/quality": 4.5.0
+  "@santi020k/quality": 4.5.1
   "@santi020k/tilde": 1.1.0
   "@tailwindcss/vite": ^4.3.5
   astro: ^7.5.2
