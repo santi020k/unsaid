@@ -1,6 +1,9 @@
 <h1 align="center">
   <a href="https://unsaid.santi020k.com/">
-    <img src="apps/web/public/logo-simple-cropped-transparent.webp" alt="Unsaid" width="260">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/logo-simple-cropped-transparent.webp">
+      <img src="docs/assets/readme/wordmark.svg" alt="Unsaid" width="300">
+    </picture>
   </a>
 </h1>
 
