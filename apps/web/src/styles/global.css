@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./partials/fonts.css";
 @import "./partials/tokens.css";
 @import "./partials/base.css";
 @import "./partials/animations.css";

@@ -1,66 +1,28 @@
 /* ── Layout ──────────────────────────────────────── */
-@utility section-shell {
-  @apply mx-auto w-full min-w-0 max-w-2xl px-4 py-16;
-}
-
-@utility section-shell-wide {
-  @apply mx-auto max-w-4xl px-4 py-16;
+@utility shell {
+  @apply mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6;
 }
 
 /* ── Buttons ─────────────────────────────────────── */
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-pill px-6 py-2.5;
   @apply text-sm font-semibold bg-accent text-void;
-  @apply hover:bg-accent-dim transition-[color,transform] duration-150;
+  @apply hover:bg-accent-dim transition-[background-color,transform] duration-150;
   @apply active:scale-[0.98] motion-reduce:active:scale-100;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
-  @apply motion-reduce:transition-none;
-}
-
-@utility btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5;
-  @apply text-sm font-semibold border border-border text-text-muted;
-  @apply hover:border-accent/40 hover:text-text-primary transition-[color,transform,border-color] duration-150;
-  @apply active:scale-[0.98] motion-reduce:active:scale-100;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
   @apply motion-reduce:transition-none;
 }
 
 /* ── Form ────────────────────────────────────────── */
 @utility field-surface {
-  @apply w-full bg-surface border border-border rounded-card px-4 py-3;
-  @apply text-text-primary placeholder:text-text-faint font-mono text-sm resize-none;
-  @apply focus:outline-none focus:border-accent/60 transition-colors duration-150;
+  @apply block w-full bg-void border border-border-field rounded-card px-4 py-3;
+  @apply text-text-primary placeholder:text-text-faint font-mono text-base/relaxed resize-none;
+  @apply focus:border-accent aria-invalid:border-danger transition-colors duration-150;
   @apply motion-reduce:transition-none;
 }
 
 /* ── Cards ───────────────────────────────────────── */
 @utility truth-card {
-  @apply bg-surface border border-border rounded-card p-6;
-  @apply transition-all duration-150 motion-reduce:transition-none;
-}
-
-@utility truth-card-interactive {
-  @apply truth-card cursor-default;
-  @apply hover:border-accent/25 hover:shadow-[0_0_20px_rgba(232,224,0,0.06)];
-}
-
-@utility form-publish-success {
-  animation: var(--animate-form-success, none);
-}
-
-@utility truth-optimistic-pending {
-  @apply border-dashed border-accent/30;
-  animation: var(--animate-optimistic-pulse, none);
-}
-
-@utility truth-published-celebrate {
-  animation: var(--animate-published-celebrate, var(--animate-accent-pulse, none));
-}
-
-@utility truth-post-badge {
-  @apply inline-flex items-center gap-1.5 rounded-pill border border-border px-2 py-0.5;
-  @apply text-xs font-medium text-text-muted;
+  @apply bg-surface border border-border rounded-card p-5 sm:p-6;
 }
 
 /* ── Typography ──────────────────────────────────── */
@@ -68,45 +30,17 @@
   @apply font-display font-bold tracking-tight text-text-primary;
 }
 
-/** Home hero title: tight display without clipping g, y, p descenders (avoid leading-none). */
-@utility hero-headline-stack {
-  @apply heading-display flex w-full min-w-0 flex-col gap-y-1 text-center;
-  line-height: 1.2;
-}
-
-/** One phrase per span; wrap in-column (nowrap + narrow max-* breakpoint was overflowing most phones). */
-@utility hero-headline-line {
-  @apply block w-full min-w-0 max-w-full text-balance text-center whitespace-normal;
-}
-
 @utility text-label {
   @apply text-xs font-semibold uppercase tracking-widest text-text-muted;
 }
 
-@utility footer-link {
-  @apply inline-flex items-center gap-2 text-sm text-text-muted;
-  @apply transition-colors duration-150 hover:text-accent;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
-  @apply motion-reduce:transition-none;
-}
-
-@utility footer-link-legal {
-  @apply text-text-muted underline decoration-border underline-offset-[0.2em];
-  @apply transition-colors duration-150 hover:text-accent hover:decoration-accent/50;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
-  @apply motion-reduce:transition-none;
-  @apply rounded-sm px-0.5 py-1 -mx-0.5;
-}
-
-@utility footer-link-github {
-  @apply inline-flex items-center gap-2 rounded-md border border-border bg-surface-raised/80;
-  @apply px-3 py-2 text-sm font-medium text-text-muted;
-  @apply transition-colors duration-150 hover:border-accent/40 hover:text-accent;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+@utility text-link {
+  @apply text-text-primary underline decoration-text-faint underline-offset-[0.2em];
+  @apply transition-colors duration-150 hover:text-accent hover:decoration-accent;
   @apply motion-reduce:transition-none;
 }
 
 /* ── Decorative ──────────────────────────────────── */
 @utility accent-dot {
-  @apply inline-block w-1.5 h-1.5 rounded-full bg-accent;
+  @apply inline-block size-2 shrink-0 rounded-full bg-accent;
 }

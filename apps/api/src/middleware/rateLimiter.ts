@@ -1,10 +1,8 @@
-import { createMiddleware } from 'hono/factory'
-
+import { DAILY_LIMIT } from '@unsaid/shared'
+import { defineMiddleware } from 'hono/handler'
 import type { Bindings } from '../types.js'
 
-import { DAILY_LIMIT } from '@unsaid/shared'
-
-export const rateLimiter = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+export const rateLimiter = defineMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (c.env.DISABLE_POST_RATE_LIMIT === 'true') {
     await next()
 
@@ -15,7 +13,7 @@ export const rateLimiter = createMiddleware<{ Bindings: Bindings }>(async (c, ne
   const today = new Date().toISOString().split('T')[0]
   const key = `rate:${ip}:${today}`
   const raw = await c.env.RATE_LIMIT.get(key)
-  const count = raw ? parseInt(raw, 10) : 0
+  const count = raw ? Number.parseInt(raw, 10) : 0
 
   if (count >= DAILY_LIMIT) {
     return c.json({ error: 'Daily limit reached. Come back tomorrow.' }, 429)

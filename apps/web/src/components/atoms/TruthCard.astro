@@ -1,43 +1,11 @@
 ---
-import TablerIcon from '@/components/atoms/TablerIcon.astro'
-
-import { useTranslations } from '@/i18n/utils'
-import type { SupportedLocale } from '@/site.config'
-import type { Post } from '@unsaid/shared'
-
 interface Props {
-  post: Post
-  locale: SupportedLocale
+  content: string
 }
 
-const { post, locale } = Astro.props
-const t = useTranslations(locale)
-const isTranslation = post.translation_of !== null && post.translation_of !== ''
-
-const date = new Date(post.created_at).toLocaleDateString(locale === 'es' ? 'es' : 'en', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric'
-})
+const { content } = Astro.props
 ---
 
-<article class="truth-card-interactive" data-animate>
-  {
-    isTranslation && (
-      <div class="mb-3">
-        <span
-          class="truth-post-badge border-accent/25"
-          title={t('feed.badge_auto_translation_title')}
-        >
-          <TablerIcon class="size-3.5 shrink-0 text-accent" name="language" />
-          {t('feed.badge_auto_translation')}
-        </span>
-      </div>
-    )
-  }
-  <p class="font-mono text-sm/relaxed text-text-primary">{post.content}</p>
-  <footer class="mt-4 flex items-center gap-3">
-    <span class="accent-dot"></span>
-    <time class="text-xs text-text-faint" datetime={post.created_at}>{date}</time>
-  </footer>
-</article>
+<li class="truth-card">
+  <p class="font-mono text-base/relaxed text-text-primary">{content}</p>
+</li>

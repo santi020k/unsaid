@@ -36,6 +36,16 @@ test('form textarea has required and maxlength attributes', async ({ page }) => 
   await expect(textarea).toHaveAttribute('maxlength', String(MAX_LEN))
 })
 
+test('the empty form shows its hint in both languages', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.getByPlaceholder('Type your truth here…')).toHaveValue('')
+
+  await page.goto('/es/')
+
+  await expect(page.getByPlaceholder('Escribe tu verdad aquí…')).toHaveValue('')
+})
+
 // ── Character count ──────────────────────────────────────────────────────────
 
 test('English character count shows remaining characters on load', async ({ page }) => {
@@ -67,7 +77,7 @@ test('submitting content shorter than minimum shows English error', async ({ pag
 
   await page.getByRole('textbox', { name: 'Say it.' }).fill(belowMin)
 
-  await page.getByRole('button', { name: 'Publish anonymously' }).click()
+  await page.getByRole('button', { name: 'Preview privately' }).click()
 
   await expect(page.locator('#form-status')).toContainText('Too short')
 })
@@ -77,7 +87,7 @@ test('submitting content shorter than minimum shows Spanish error', async ({ pag
 
   await page.getByRole('textbox', { name: 'Dilo.' }).fill(belowMin)
 
-  await page.getByRole('button', { name: 'Publicar anónimamente' }).click()
+  await page.getByRole('button', { name: 'Previsualizar en privado' }).click()
 
   await expect(page.locator('#form-status')).toContainText('Muy corto')
 })
@@ -98,7 +108,7 @@ test('submitting content exceeding maximum shows English error', async ({ page }
     el.value = 'a'.repeat(len + 1)
   }, MAX_LEN)
 
-  await page.getByRole('button', { name: 'Publish anonymously' }).click()
+  await page.getByRole('button', { name: 'Preview privately' }).click()
 
   await expect(page.locator('#form-status')).toContainText('Too long')
 })
@@ -107,4 +117,46 @@ test('form status is not visible before interaction', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('#form-status')).toBeHidden()
+})
+
+test('the preview scrolls into view on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+
+  await page.goto('/')
+
+  await page.getByRole('textbox', { name: 'Say it.' }).fill('Small screens hide what you just wrote.')
+
+  await page.getByRole('button', { name: 'Preview privately' }).click()
+
+  await expect(page.locator('#truth-preview')).toBeInViewport({ ratio: 1 })
+})
+
+test('private preview displays text without storing or publishing it', async ({ page }) => {
+  await page.goto('/')
+
+  const input = page.getByRole('textbox', { name: 'Say it.' })
+  const content = '<strong>This is just a private preview.</strong>'
+  const writes: string[] = []
+
+  page.on('request', request => {
+    if (request.method() === 'POST') {
+      writes.push(request.url())
+    }
+  })
+
+  await input.fill(content)
+
+  await page.getByRole('button', { name: 'Preview privately' }).click()
+
+  await expect(page.locator('#truth-preview-content')).toHaveText(content)
+
+  await expect(page.locator('#truth-preview-content strong')).toHaveCount(0)
+
+  await expect(input).toHaveValue('')
+
+  await page.reload()
+
+  await expect(page.locator('#truth-preview')).toBeHidden()
+
+  expect(writes).toEqual([])
 })

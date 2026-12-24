@@ -6,7 +6,6 @@ dist/
 *.local
 .env
 .env.*
-!.env.example
 .dev.vars
 .prod.vars
 !.dev.vars.example
@@ -15,3 +14,4 @@ test-results/
 coverage/
 .lighthouseci/
 .lighthouseci-mobile/
+.pawl/backups/

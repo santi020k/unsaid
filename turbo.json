@@ -3,15 +3,12 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".astro/**"],
-      "env": ["PUBLIC_API_URL", "PUBLIC_TURNSTILE_SITE_KEY"]
+      "outputs": ["dist/**", ".astro/**"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
-    },
-    "lint": {
-      "inputs": ["**/*.{ts,tsx,js,astro}"]
     },
     "check": {
       "dependsOn": ["^build"],
@@ -21,7 +18,12 @@
       "dependsOn": ["^build"],
       "cache": false
     },
-    "deploy": {
+    "@unsaid/web#test": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
+    },
+    "@unsaid/web#deploy": {
       "dependsOn": ["build"],
       "cache": false,
       "passThroughEnv": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]

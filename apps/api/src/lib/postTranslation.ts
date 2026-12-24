@@ -12,19 +12,26 @@ interface M2M100Output {
   translated_text: string
 }
 
+type TranslationAI = Pick<Ai, 'run'>
+
+type TranslationDatabase = Pick<D1Database, 'prepare'>
+
 type RunTranslate = (model: string, input: M2M100Input) => Promise<M2M100Output>
 
 const truncateGraphemes = (text: string, max: number): string => {
   const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
-  return [...seg.segment(text)].slice(0, max).map(s => s.segment).join('')
+  return [...seg.segment(text)]
+    .slice(0, max)
+    .map(s => s.segment)
+    .join('')
 }
 
-const translateWorkerAI = async (ai: Ai, text: string, from: Locale, to: Locale): Promise<string | null> => {
+const translateWorkerAI = async (ai: TranslationAI, text: string, from: Locale, to: Locale): Promise<string | null> => {
   if (from === to) return null
 
   try {
-    const input: M2M100Input = { text, source_lang: from, target_lang: to } // eslint-disable-line camelcase
+    const input: M2M100Input = { text, source_lang: from, target_lang: to }
     const result = await (ai.run as unknown as RunTranslate)('@cf/meta/m2m100-1.2b', input)
     const out = result.translated_text.trim()
 
@@ -42,16 +49,21 @@ interface MirrorPostParams {
   sourceLocale: Locale
 }
 
-export const mirrorPostTranslation = async (ai: Ai, db: D1Database, params: MirrorPostParams): Promise<void> => {
+export const mirrorPostTranslation = async (
+  ai: TranslationAI,
+  db: TranslationDatabase,
+  params: MirrorPostParams
+): Promise<void> => {
   const targetLocale: Locale = params.sourceLocale === 'en' ? 'es' : 'en'
   const translated = await translateWorkerAI(ai, params.content, params.sourceLocale, targetLocale)
 
   if (!translated) return
 
-  await db.prepare(
-    `INSERT OR IGNORE INTO posts (id, content, locale, translation_of)
+  await db
+    .prepare(
+      `INSERT OR IGNORE INTO posts (id, content, locale, translation_of)
      VALUES (lower(hex(randomblob(8))), ?, ?, ?)`
-  )
+    )
     .bind(translated, targetLocale, params.sourceId)
     .run()
 }

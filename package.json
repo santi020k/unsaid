@@ -1,25 +1,17 @@
 {
   "name": "unsaid",
   "version": "1.0.0",
-  "description": "Anonymous platform for sharing hard truths — Astro, Hono, Cloudflare D1.",
   "private": true,
-  "license": "MIT",
-  "type": "module",
-  "packageManager": "pnpm@10.32.1",
-  "engines": {
-    "node": ">=22"
-  },
+  "description": "The archived Unsaid experiment: a bilingual anonymous writing demo and the original service behind it.",
   "keywords": [
-    "anonymous",
+    "anonymous-writing",
+    "archived",
     "astro",
-    "cloudflare",
-    "d1",
-    "hono",
-    "monorepo",
-    "turborepo",
-    "workers"
+    "bilingual",
+    "cloudflare-workers",
+    "hono"
   ],
-  "homepage": "https://github.com/santi020k/unsaid#readme",
+  "homepage": "https://unsaid.santi020k.com",
   "bugs": {
     "url": "https://github.com/santi020k/unsaid/issues"
   },
@@ -27,53 +19,42 @@
     "type": "git",
     "url": "https://github.com/santi020k/unsaid.git"
   },
+  "license": "MIT",
+  "type": "module",
   "scripts": {
+    "audit:site": "node scripts/audit-site.mjs",
     "build": "turbo run build",
-    "dev": "pnpm --filter @unsaid/api db:migrate && turbo run dev",
-    "lint": "turbo run lint",
+    "changeset": "quality release add",
     "check": "turbo run check",
-    "test": "turbo run test",
-    "deploy": "pnpm run deploy:api && pnpm run deploy:web",
-    "deploy:api": "pnpm --filter @unsaid/api run deploy",
-    "deploy:web": "pnpm turbo run deploy --filter=@unsaid/web",
-    "spellcheck": "cspell '**/*.{md,json}' --no-progress --exclude '**/node_modules/**' --exclude '**/dist/**'",
+    "commit": "commitprompt",
+    "deploy": "pnpm run deploy:web",
+    "deploy:web": "turbo run deploy --filter=@unsaid/web",
+    "dev": "turbo run dev --filter=@unsaid/web",
+    "fix": "pawl fix",
     "knip": "knip",
-    "pre-commit": "lint-staged --quiet",
-    "pre-push": "pnpm run spellcheck && turbo run lint check",
-    "prepare": "husky"
+    "lint": "pawl check",
+    "lint:spell": "tilde check",
+    "release:status": "quality release status",
+    "test": "turbo run test",
+    "verify": "quality check",
+    "version-packages": "quality release version"
   },
   "devDependencies": {
-    "cspell": "^8.17.3",
-    "eslint": "^10.2.1",
-    "husky": "^9.1.7",
-    "knip": "^5.44.0",
-    "lint-staged": "^15.5.1",
-    "turbo": "^2.5.4",
-    "typescript": "^6.0.3"
+    "@biomejs/biome": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@eslint/markdown": "catalog:",
+    "@santi020k/commitprompt": "catalog:",
+    "@santi020k/pawl": "catalog:",
+    "@santi020k/pawl-policy": "catalog:",
+    "@santi020k/quality": "catalog:",
+    "@santi020k/site": "catalog:",
+    "@santi020k/tilde": "catalog:",
+    "knip": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
   },
-  "lint-staged": {
-    "apps/web/**/*.{js,ts,astro}": [
-      "eslint --fix"
-    ],
-    "apps/api/**/*.{js,ts}": [
-      "eslint --fix"
-    ],
-    "packages/shared/**/*.{js,ts}": [
-      "eslint --fix"
-    ],
-    "**/*.{md,json}": [
-      "cspell --no-progress"
-    ]
-  },
-  "pnpm": {
-    "overrides": {
-      "yaml": "^2.8.3"
-    },
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp",
-      "workerd",
-      "unrs-resolver"
-    ]
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

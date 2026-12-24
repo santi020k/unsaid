@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+# quality.yml — one code-quality workflow for this repository
+version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
+output: pretty
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  astro-check:
+    enabled: true
+    required: true
+  eslint:
+    enabled: false
+  knip:
+    enabled: true
+    required: true
+  prettier:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
+tasks:
+  pawl:
+    name: Shared JavaScript and documentation policy
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args: [--silent, exec, astro-doctor, --require-files, --format, github, --no-telemetry, --fail-on, warning]
+    working_directory: apps/web
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - astro.config.ts
+      - pnpm-lock.yaml
+    parser: github-annotations
+  web-build:
+    name: Build the web app
+    command: pnpm
+    args: [--silent, turbo, run, build, --filter=@unsaid/web]
+    required: true
+    parser: generic
+  # Audits the built pages' social images and metadata with apps/web/og.audit.config.mjs.
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --json]
+    working_directory: apps/web
+    required: true
+    depends_on: [web-build]
+    parser: santi-og-json
+  site-audit:
+    name: Links, sitemap and header rules
+    command: pnpm
+    args: [--silent, run, audit:site]
+    required: true
+    depends_on: [web-build]
+    parser: generic
+# Private applications use change files and version PRs. Deployment remains a separate workflow.
+release:
+  repository: santi020k/unsaid
+  checks: [ci.yml, pr-title.yml]
+  workspace:
+    private: true
+# .github/workflows/deploy.yml plans and deploys the site when it changed since its last deployment.
+# The original API is project history. It has no target and must not get one.
+deploy:
+  ignore:
+    - apps/web/tests
+    - apps/web/playwright.config.ts
+    - apps/web/lighthouserc.cjs
+    - apps/web/lighthouserc.mobile.cjs
+    - apps/web/og.audit.config.mjs
+    - scripts/audit-site.mjs
+  targets:
+    web:
+      package: "@unsaid/web"
+      build: true
+      steps:
+        # Written at deploy time, so the live check proves this commit is served.
+        - name: Write the deployed revision
+          command: sh
+          args: [-c, 'printf ''{"revision":"%s"}\n'' "$QUALITY_DEPLOY_REVISION" > apps/web/dist/release.json']
+        - name: Deploy the Worker
+          command: pnpm
+          args: [--filter, "@unsaid/web", exec, wrangler, deploy]
+      check:
+        urls:
+          - https://unsaid.santi020k.com/
+          - https://unsaid.santi020k.com/es/
+          - https://unsaid.santi020k.com/privacy/
+          - https://unsaid.santi020k.com/es/privacy/
+          - https://unsaid.santi020k.com/sitemap-index.xml
+        revision_url: https://unsaid.santi020k.com/release.json
+hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files with Pawl
+        command: pnpm
+        args: [--silent, exec, pawl, check, --changed, --ci, --format, json]
+        parser: pawl-json
+      - name: Check spelling with Tilde
+        command: pnpm
+        args: [--silent, exec, tilde, check]
+  commit-msg:
+    steps:
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
+        pass_hook_args: true
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
+  pre-push:
+    steps:
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Verify release versions
+        command: quality
+        args: [release, sync, --check]
+      - name: Check the repository and build the web app
+        command: quality
+        args: [check, --require-checks, --fail-fast]
+      - name: Type-check every workspace
+        command: pnpm
+        args: [run, check]
+      - name: Check the Worker bundle without uploading
+        command: pnpm
+        args: [--dir, apps/web, exec, wrangler, deploy, --dry-run]
+      - name: Ensure Playwright has Chromium
+        command: pnpm
+        args: [--dir, apps/web, exec, playwright, install, chromium]
+      - name: Test every workspace including the web app in Chromium
+        command: env
+        args: [CI=true, pnpm, run, test]

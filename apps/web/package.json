@@ -1,49 +1,54 @@
 {
   "name": "@unsaid/web",
-  "version": "1.0.0",
-  "description": "Unsaid marketing and app frontend (Astro 6, Cloudflare Worker + assets).",
+  "version": "1.1.0",
   "private": true,
-  "license": "MIT",
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
+  "description": "The archived Unsaid demo: a static Astro site served by Cloudflare.",
+  "homepage": "https://unsaid.santi020k.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/santi020k/unsaid.git",
     "directory": "apps/web"
   },
+  "license": "MIT",
+  "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "deploy": "wrangler deploy",
-    "preview": "astro preview",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "audit:seo": "santi-og audit",
+    "audit:seo:json": "santi-og audit --json",
+    "build": "pnpm run generate:og && astro build",
     "check": "astro check",
-    "test": "playwright test",
-    "test:install": "playwright install chromium",
+    "check:og": "santi-og check",
+    "deploy": "santi-og audit && wrangler deploy",
+    "dev": "astro dev --host 127.0.0.1",
+    "generate:og": "santi-og generate",
     "lighthouse": "lhci autorun --config=lighthouserc.cjs",
-    "lighthouse:mobile": "lhci autorun --config=lighthouserc.mobile.cjs"
+    "lighthouse:mobile": "lhci autorun --config=lighthouserc.mobile.cjs",
+    "preview": "wrangler dev --ip 127.0.0.1",
+    "test": "playwright test",
+    "test:install": "playwright install chromium"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.2.1",
-    "@astrojs/sitemap": "^3.3.1",
-    "@tailwindcss/vite": "^4.1.5",
+    "@astrojs/sitemap": "catalog:",
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/syne": "catalog:",
+    "@santi020k/lumen-astro": "catalog:",
+    "@santi020k/og": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@unsaid/shared": "workspace:^",
-    "astro": "^6.1.9",
-    "astro-robots-txt": "^1.0.0",
-    "tailwindcss": "^4.1.5"
+    "astro": "catalog:",
+    "tailwindcss": "catalog:"
   },
   "devDependencies": {
-    "wrangler": "^4.85.0",
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/ts-plugin": "^1.10.7",
-    "@axe-core/playwright": "^4.11.2",
-    "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.49.0",
-    "@santi020k/eslint-config-astro": "^1.5.0",
-    "@santi020k/eslint-config-basic": "^1.5.0",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "catalog:",
+    "@astrojs/ts-plugin": "catalog:",
+    "@axe-core/playwright": "catalog:",
+    "@lhci/cli": "catalog:",
+    "@playwright/test": "catalog:",
+    "@santi020k/astro-doctor": "catalog:",
+    "typescript": "catalog:",
+    "wrangler": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

@@ -1,124 +1,83 @@
-# Unsaid
+<h1 align="center">
+  <a href="https://unsaid.santi020k.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="apps/web/src/assets/wordmark.webp">
+      <img src="docs/assets/readme/wordmark.svg" alt="Unsaid" width="300">
+    </picture>
+  </a>
+</h1>
 
-> The things everyone knows. The things nobody says.
+<p align="center">
+  <strong>The things everyone knows. The things nobody says.</strong><br>
+  A bilingual experiment in anonymous writing.
+</p>
 
-An anonymous platform for sharing hard truths and unfiltered observations about life. No accounts. No tracking. Just truth.
+<p align="center">
+  <a href="https://unsaid.santi020k.com/">Open the demo</a>
+  ·
+  <a href="https://unsaid.santi020k.com/es/">Demo en español</a>
+  ·
+  <a href="https://santi020k.com/portfolio/unsaid/">Project notes</a>
+  ·
+  <a href="#run-it-locally">Run it locally</a>
+</p>
 
----
+> [!NOTE]
+> **Unsaid is archived.** Posting ended in 2026 and the repository gets no new features. The demo stays online, and no
+> other app replaces it.
 
-## Stack
+[![The Unsaid home page: the headline, the writing form and a private preview above sample posts](docs/assets/readme/demo.webp)](https://unsaid.santi020k.com/)
 
-| Layer | Technology |
-|---|---|
-| Monorepo | Turborepo + pnpm workspaces |
-| Frontend | Astro 6 + Tailwind CSS v4 |
-| Backend | Hono on Cloudflare Workers |
-| Database | Cloudflare D1 (SQLite at the edge) |
-| Rate limiting | Cloudflare KV |
-| CAPTCHA | Cloudflare Turnstile |
-| Hosting | Cloudflare Workers (Astro web + Hono API) |
-| i18n | Astro i18n routing (`en` default, `es`) |
-| Linting | `@santi020k/eslint-config-basic` |
+## What it was
 
-## Monorepo structure
+I built Unsaid between April and June 2026 to learn by doing. The product was small on purpose: people could post a short
+observation with no name attached and read what others had left. It gave me a real place to try AI-assisted development,
+automatic content checks, and translation between English and Spanish.
 
-```
-unsaid/
-├── apps/
-│   ├── web/              Astro 6 frontend → Cloudflare Worker (static assets + SSR)
-│   └── api/              Hono backend → Cloudflare Workers
-├── packages/
-│   └── shared/           TypeScript types shared across apps
-├── docs/
-│   ├── brand.md          Brand guidelines, color system, typography
-│   └── deploy.md         Step-by-step Cloudflare deployment guide
-└── CLAUDE.md             AI agent context for future development
-```
+| Still works                                                 | Ended                                 |
+| ----------------------------------------------------------- | ------------------------------------- |
+| Reading sample posts in English and Spanish                 | Publishing posts and the public feed  |
+| Previewing your own text as a post, inside your browser tab | Automatic translation and spam checks |
+| The source code and tests of both the demo and the service  | The posting service and its database  |
 
-## Getting started
+## Your text stays in the page
 
-### Prerequisites
+The demo has no server behind it. What you type is never sent, saved in the browser, or added to an address, and it is
+cleared when you leave the page. The site has no analytics or cookies. Its Content Security Policy blocks every connection
+a script could open, and [browser tests](apps/web/tests/privacy.spec.ts) check these claims in both languages.
 
-- Node.js ≥ 22 (see `.node-version`)
-- pnpm ≥ 10 — `npm i -g pnpm`
-- Wrangler CLI — installed as a local devDependency
+## What is in the repository
 
-### Install
+| Path                                 | What it holds                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [`apps/web`](apps/web)               | The demo: a static [Astro](https://astro.build) site with Tailwind CSS, served by Cloudflare      |
+| [`apps/api`](apps/api)               | The original posting service, kept as history: Hono, D1, KV rate limits, Turnstile and Workers AI |
+| [`packages/shared`](packages/shared) | Types and limits both apps use                                                                    |
+| [`docs/brand.md`](docs/brand.md)     | Voice, colors and type                                                                            |
+| [`docs/deploy.md`](docs/deploy.md)   | How the demo is published                                                                         |
 
-```bash
-git clone <repo>
-cd unsaid
-pnpm install
-```
+## Run it locally
 
-### Environment variables
+You need Node.js 22.23.4 or newer and pnpm 12.30.1.
 
-Copy the example files and fill in your values:
-
-```bash
-cp apps/web/.env.example apps/web/.env
-cp apps/api/.dev.vars.example apps/api/.dev.vars
-```
-
-| Variable | App | Description |
-|---|---|---|
-| `PUBLIC_API_URL` | web | Workers API URL (`http://localhost:8787` locally) |
-| `PUBLIC_TURNSTILE_SITE_KEY` | web | Turnstile site key (use test key locally) |
-| `TURNSTILE_SECRET_KEY` | api | Turnstile secret key (use test key locally) |
-| `ALLOWED_ORIGINS` | api | Comma-separated frontend origins for CORS |
-
-**Turnstile test keys** (always pass, safe for local dev):
-- Site key: `1x00000000000000000000AA`
-- Secret key: `1x0000000000000000000000000000000AA`
-
-### Local development
-
-Run both apps simultaneously:
-
-```bash
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Or individually:
+Open [localhost:4321](http://localhost:4321/) for English or [localhost:4321/es/](http://localhost:4321/es/) for Spanish.
 
-```bash
-pnpm --filter @unsaid/web dev    # http://localhost:4321
-pnpm --filter @unsaid/api dev    # http://localhost:8787
+The checks need the [Quality](https://quality.santi020k.com) CLI, which installs with the other packages:
+
+```sh
+pnpm --filter @unsaid/web run test:install
+pnpm verify
+pnpm check
+pnpm test
 ```
 
-For the API, you need a local D1 database first:
+`pnpm test` runs the browser tests against the built site and the tests of the original service.
 
-```bash
-pnpm --filter @unsaid/api run db:migrate
-```
+## License
 
-## Scripts
-
-| Command | Description |
-|---|---|
-| `pnpm dev` | Start all apps in parallel (watch mode) |
-| `pnpm build` | Build all packages and apps |
-| `pnpm lint` | ESLint across all workspaces |
-| `pnpm check` | TypeScript type-check across all workspaces |
-| `pnpm test` | Run test suites |
-| `pnpm spellcheck` | cspell on Markdown and JSON files |
-| `pnpm knip` | Detect unused exports and dependencies |
-## Contributing
-
-This project enforces Conventional Commits via a `commit-msg` hook:
-
-```
-type(scope): description
-
-# Types: feat | fix | chore | docs | style | refactor | perf | test | ci | build | revert
-# Max ~150 chars in the description
-```
-
-The `pre-commit` hook runs lint-staged (ESLint + cspell) on staged files.
-The `pre-push` hook runs spellcheck, lint, and type-check across all workspaces.
-
-## Documentation
-
-- [Brand guidelines](docs/brand.md) — colors, typography, tone of voice
-- [Deployment guide](docs/deploy.md) — step-by-step Cloudflare setup
-- [CLAUDE.md](CLAUDE.md) — AI agent context for development sessions
+[MIT](LICENSE). Copyright 2026 [Santiago Molina](https://santi020k.com/).

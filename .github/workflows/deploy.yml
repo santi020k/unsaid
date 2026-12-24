@@ -1,0 +1,113 @@
+name: Deploy
+
+# Every push to main runs the plan. quality.yml lists what the web Worker reads, and Quality
+# compares it with the last recorded production deployment, so a commit that changes only the
+# API, the tests or the documentation deploys nothing. Do not add path filters: a target whose
+# deployment failed stays pending until a later run deploys it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the web Worker has not changed since its last deployment.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan the deployment
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      web: ${{ steps.plan.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The last deployed commit can be many commits back.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - name: Find what changed since the last deployment
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(deploy plan --github-output)
+          if [ "$FORCE" = true ]; then
+            args+=(--target web --force)
+          fi
+          quality "${args[@]}"
+
+  web:
+    name: Deploy the web Worker
+    needs: plan
+    if: needs.plan.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+      deployments: write
+    outputs:
+      deployed: ${{ steps.deploy.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          cache-save: default-branch
+          node-version-file: .node-version
+          install-filter: "@unsaid/web..."
+          task-cache-path: .turbo/cache
+          task-cache-key: deploy
+      # Builds with Turborepo, runs the steps of the web target in quality.yml, checks that the live
+      # site serves this commit, and records the deployment for the next plan.
+      - name: Deploy to Cloudflare Workers
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          quality deploy run --target web
+
+  inspect:
+    name: Inspect live metadata
+    needs: web
+    if: needs.web.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: /.github
+          sparse-checkout-cone-mode: false
+      # The deploy job waited until the site served this commit. Every page in the sitemap is
+      # checked, and a warning fails the job like an error.
+      - uses: santi020k/quality/actions/inspect-metadata@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          urls: https://unsaid.santi020k.com/
+          sitemap: true
+          og-version: 2.0.1

@@ -1,0 +1,32 @@
+languages = ["en", "es"]
+require-accents = false
+min-word-length = 4
+words = [
+    "autocuidado",
+    "commitprompt",
+    "domutils",
+    "evitación",
+    "favs",
+    "lhci",
+    "lighthouseci",
+    "lighthouserc",
+    "performática",
+    "previsualizar",
+    "priorizándote",
+    "remoteip",
+    "requestfailed",
+    "santi",
+]
+
+[files]
+exclude = [
+    "node_modules",
+    "dist",
+    "playwright-report",
+    "test-results",
+    ".astro",
+    ".wrangler",
+    "*.lock",
+    ".vscode",
+]
+hidden = false

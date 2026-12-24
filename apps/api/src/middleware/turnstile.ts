@@ -1,4 +1,4 @@
-import { createMiddleware } from 'hono/factory'
+import { defineMiddleware } from 'hono/handler'
 
 import type { Bindings } from '../types.js'
 
@@ -16,7 +16,10 @@ interface TurnstileResult {
 const parseAllowedHostnames = (raw: string | undefined): string[] => {
   if (!raw) return []
 
-  return raw.split(',').map(hostname => hostname.trim()).filter(Boolean)
+  return raw
+    .split(',')
+    .map(hostname => hostname.trim())
+    .filter(Boolean)
 }
 
 const hasAllowedHostname = (result: TurnstileResult, rawAllowedHostnames: string | undefined): boolean => {
@@ -36,14 +39,14 @@ const isLocalRequest = (host: string | undefined): boolean => {
 
   if (LOCAL_TEST_HOSTS.has(normalizedHost)) return true
 
-  const hostname = normalizedHost.startsWith('[') ?
-    normalizedHost.slice(1, normalizedHost.indexOf(']')) :
-    normalizedHost.split(':')[0]
+  const hostname = normalizedHost.startsWith('[')
+    ? normalizedHost.slice(1, normalizedHost.indexOf(']'))
+    : normalizedHost.split(':')[0]
 
   return hostname ? LOCAL_TEST_HOSTS.has(hostname) : false
 }
 
-export const validateTurnstile = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+export const validateTurnstile = defineMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   let body: { captchaToken?: unknown }
 
   try {
@@ -90,8 +93,10 @@ export const validateTurnstile = createMiddleware<{ Bindings: Bindings }>(async 
     return c.json({ error: 'CAPTCHA validation failed.' }, 403)
   }
 
-  if (c.env.TURNSTILE_SECRET_KEY !== TURNSTILE_TEST_SECRET_KEY &&
-    !hasAllowedHostname(result, c.env.TURNSTILE_ALLOWED_HOSTNAMES)) {
+  if (
+    c.env.TURNSTILE_SECRET_KEY !== TURNSTILE_TEST_SECRET_KEY &&
+    !hasAllowedHostname(result, c.env.TURNSTILE_ALLOWED_HOSTNAMES)
+  ) {
     return c.json({ error: 'CAPTCHA validation failed.' }, 403)
   }
 

@@ -1,38 +1,35 @@
 ---
+import { useTranslations } from '@/i18n/utils'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import type { SupportedLocale } from '@/site.config'
 
 interface Props {
   locale: SupportedLocale
-  title: string
-  description: string
-  lastUpdatedLabel: string
+  page: 'privacy' | 'terms'
 }
 
-const { locale, title, description, lastUpdatedLabel } = Astro.props
+const { locale, page } = Astro.props
+const t = useTranslations(locale)
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
-  <article class="section-shell max-w-2xl py-16 pb-24">
+<BaseLayout locale={locale} page={page}>
+  <article class="shell pt-16">
     <h1
       class="
-        mb-3 text-2xl font-semibold tracking-tight text-text-primary
-        sm:text-3xl
+        mb-3 heading-display text-3xl
+        sm:text-4xl
       "
     >
-      {title}
+      {t(`legal.${page}_title`)}
     </h1>
     <p class="mb-10 text-sm text-text-faint">
-      {lastUpdatedLabel}
+      {t('legal.last_updated')}
     </p>
     <div
       class="
-        space-y-8 text-sm/relaxed text-text-muted
-        [&_a]:text-text-primary [&_a]:underline [&_a]:decoration-dotted
-        [&_a]:transition-colors
-        hover:[&_a]:text-accent
-        [&_h2]:pt-1 [&_h2]:text-base [&_h2]:font-medium [&_h2]:text-text-primary
-        [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5
+        max-w-2xl space-y-8 text-base/relaxed text-text-muted
+        [&_a]:text-link
+        [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-text-primary
       "
     >
       <slot />

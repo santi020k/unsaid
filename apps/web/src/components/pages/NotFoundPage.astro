@@ -1,0 +1,40 @@
+---
+import EyeMark from '@/components/atoms/EyeMark.astro'
+import { useTranslations } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import type { SupportedLocale } from '@/site.config'
+
+interface Props {
+  locale: SupportedLocale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+---
+
+<BaseLayout locale={locale} page="notFound">
+  <section
+    class="
+      shell flex flex-col items-center py-16 text-center
+      sm:py-24
+    "
+  >
+    <EyeMark
+      class="
+        mb-8 w-44 text-accent
+        sm:w-56
+      "
+    />
+    <p class="mb-4 text-label">404 · {t('not_found.title')}</p>
+    <h1
+      class="
+        mb-4 heading-display text-3xl/tight text-balance
+        sm:text-5xl/tight
+      "
+    >
+      {t('not_found.headline')}
+    </h1>
+    <p class="mb-8 max-w-lg text-lg text-text-muted">{t('not_found.body')}</p>
+    <a href={locale === 'es' ? '/es/' : '/'} class="btn-primary">{t('not_found.home')}</a>
+  </section>
+</BaseLayout>

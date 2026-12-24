@@ -1,72 +1,32 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 
-interface AllowedViolation {
-  htmlIncludes?: string
-  id: string
-  targetIncludes?: string
-}
-
-const matchesAllowedNode = (
-  node: { html: string, target: readonly unknown[] },
-  allowedViolation: AllowedViolation
-) => {
-  const matchesHtml = allowedViolation.htmlIncludes ?
-    node.html.includes(allowedViolation.htmlIncludes) :
-    true
-
-  const { targetIncludes } = allowedViolation
-
-  const matchesTarget = targetIncludes ?
-    node.target.some(target => String(target).includes(targetIncludes)) :
-    true
-
-  return matchesHtml && matchesTarget
-}
-
-type ConfigureAxe = (builder: AxeBuilder) => AxeBuilder
-
 /**
- * Runs axe-core after finite CSS animations settle (avoids false color-contrast
- * from mid-fade compositing), then fails if any violation remains outside the
- * optional allowlist.
+ * Runs axe-core on the whole page after its entrance animations settle, so colors are not measured mid-fade,
+ * and fails on any violation.
  */
-export const expectNoUnexpectedAccessibilityViolations = async (
-  page: Page,
-  allowedViolations: AllowedViolation[] = [],
-  configureAxe?: ConfigureAxe
-) => {
+export const expectNoUnexpectedAccessibilityViolations = async (page: Page) => {
   await page.evaluate(async () => {
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    document.querySelectorAll('[data-animate]').forEach(element => {
+      element.classList.add('is-visible')
+    })
 
-    const finiteAnimations = document.getAnimations().filter(
-      animation => animation.effect?.getTiming().iterations !== Infinity
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
     )
+
+    const finiteAnimations = document
+      .getAnimations()
+      .filter(animation => animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
 
     await Promise.all(finiteAnimations.map(animation => animation.finished.catch(() => undefined)))
   })
 
-  let builder = new AxeBuilder({ page })
+  const { violations } = await new AxeBuilder({ page }).analyze()
 
-  builder = configureAxe ? configureAxe(builder) : builder
-
-  const accessibilityScanResults = await builder.analyze()
-
-  const unexpectedViolations = accessibilityScanResults.violations.flatMap(violation => {
-    const unexpectedNodes = violation.nodes.filter(
-      node => !allowedViolations.some(
-        allowedViolation => violation.id === allowedViolation.id && matchesAllowedNode(node, allowedViolation)
-      )
-    )
-
-    if (unexpectedNodes.length === 0) {
-      return []
-    }
-
-    return [{ ...violation, nodes: unexpectedNodes }]
-  })
-
-  expect(unexpectedViolations).toEqual([])
+  expect(violations).toEqual([])
 }

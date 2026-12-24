@@ -1,0 +1,24 @@
+---
+import PostForm from '@/components/molecules/PostForm.astro'
+import AboutArchive from '@/components/organisms/AboutArchive.astro'
+import HomeHeroSection from '@/components/organisms/HomeHeroSection.astro'
+import TruthFeed from '@/components/organisms/TruthFeed.astro'
+
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import type { SupportedLocale } from '@/site.config'
+
+interface Props {
+  locale: SupportedLocale
+}
+
+const { locale } = Astro.props
+---
+
+<BaseLayout locale={locale} page="home">
+  <HomeHeroSection locale={locale} />
+  <div class="shell">
+    <PostForm locale={locale} />
+  </div>
+  <TruthFeed locale={locale} />
+  <AboutArchive locale={locale} />
+</BaseLayout>
