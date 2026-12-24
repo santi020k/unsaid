@@ -2,7 +2,7 @@
   "name": "@unsaid/api",
   "version": "1.0.0",
   "private": true,
-  "description": "Unsaid HTTP API (Hono on Cloudflare Workers, D1, KV, Turnstile).",
+  "description": "The original Unsaid API, kept as project history. The public demo does not use it.",
   "repository": {
     "type": "git",
     "url": "https://github.com/santi020k/unsaid.git",
@@ -14,9 +14,6 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "check": "tsc --noEmit",
     "db:migrate": "wrangler d1 migrations apply unsaid-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply unsaid-db --remote",
-    "deploy": "pnpm run db:migrate:remote && pnpm run deploy:worker",
-    "deploy:worker": "pnpm --filter @unsaid/shared run build && wrangler deploy",
     "dev": "wrangler dev",
     "test": "vitest run"
   },
