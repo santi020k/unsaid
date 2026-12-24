@@ -57,6 +57,9 @@ a page. Keep it for the one thing that matters most.
 
 The site serves its own font files, so a visit contacts no other host. Truths are always monospaced: they should look typed.
 
+Never set a number or the address in Syne. Its zero looks like the letter o, so `santi020k` reads as another name. The
+social images use JetBrains Mono for the address.
+
 ## Layout and motion
 
 - One centered column with plenty of empty space. No sidebars.

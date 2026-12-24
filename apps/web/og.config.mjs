@@ -44,7 +44,8 @@ const statement = {
         text(line, { color, size, weight: 700, x: 72, y: top + index * lineHeight })
       ),
       eyeMark(width - 72 - 312, height / 2 - (312 * markHeight) / markWidth / 2, 312),
-      text('unsaid.santi020k.com', { color: '#aeaaa2', size: 26, weight: 500, x: 72, y: height - 62 })
+      // JetBrains Mono, because the zeros of Syne look like the letter o.
+      text('unsaid.santi020k.com', { code: true, color: '#aeaaa2', size: 30, weight: 500, x: 72, y: height - 62 })
     ].join('')
   }
 }
