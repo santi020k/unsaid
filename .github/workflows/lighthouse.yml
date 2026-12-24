@@ -13,18 +13,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
         with:
-          version: 10.32.1
+          persist-credentials: false
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
           node-version-file: .node-version
-          cache: pnpm
-          package-manager-cache: false
+          cache-save: default-branch
 
-      - run: pnpm install --frozen-lockfile
+      - name: Build the site
+        run: pnpm turbo run build --filter=@unsaid/web
 
       - name: Run Lighthouse (desktop)
         run: pnpm --filter @unsaid/web run lighthouse
@@ -32,7 +31,7 @@ jobs:
       - name: Run Lighthouse (mobile)
         run: pnpm --filter @unsaid/web run lighthouse:mobile
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: lighthouse-reports

@@ -34,27 +34,13 @@ tasks:
   astro-doctor:
     name: Astro Doctor
     command: pnpm
-    args:
-      [
-        --silent,
-        exec,
-        astro-doctor,
-        --require-files,
-        --format,
-        github,
-        --no-telemetry,
-        --fail-on,
-        warning,
-        --baseline,
-        .astro-doctor-baseline.json,
-      ]
+    args: [--silent, exec, astro-doctor, --require-files, --format, github, --no-telemetry, --fail-on, warning]
     working_directory: apps/web
     required: true
     extensions: [astro]
     config_files:
       - package.json
       - astro.config.ts
-      - .astro-doctor-baseline.json
       - pnpm-lock.yaml
     parser: github-annotations
   web-build:
@@ -63,30 +49,38 @@ tasks:
     args: [--silent, turbo, run, build, --filter=@unsaid/web]
     required: true
     parser: generic
-  # Audits the built pages' social images and metadata. Run `quality check --only og-audit` after a build.
+  # Audits the built pages' social images and metadata with apps/web/og.audit.config.mjs.
   og-audit:
     name: Social image and metadata audit
     command: pnpm
-    args: [--silent, exec, santi-og, audit, --site, dist, --site-url, "https://unsaid.santi020k.com", --json]
+    args: [--silent, exec, santi-og, audit, --json]
     working_directory: apps/web
     required: true
     depends_on: [web-build]
     parser: santi-og-json
-# .github/workflows/deploy.yml plans and deploys the web Worker when it changed since its last deployment.
-# The API Worker is kept as project history and has no target.
+  site-audit:
+    name: Links, sitemap and header rules
+    command: pnpm
+    args: [--silent, run, audit:site]
+    required: true
+    depends_on: [web-build]
+    parser: generic
 # Private applications use change files and version PRs. Deployment remains a separate workflow.
 release:
   repository: santi020k/unsaid
   checks: [ci.yml, pr-title.yml]
   workspace:
     private: true
+# .github/workflows/deploy.yml plans and deploys the site when it changed since its last deployment.
+# The original API is project history. It has no target and must not get one.
 deploy:
   ignore:
     - apps/web/tests
     - apps/web/playwright.config.ts
     - apps/web/lighthouserc.cjs
     - apps/web/lighthouserc.mobile.cjs
-    - apps/web/.astro-doctor-baseline.json
+    - apps/web/og.audit.config.mjs
+    - scripts/audit-site.mjs
   targets:
     web:
       package: "@unsaid/web"
@@ -104,6 +98,7 @@ deploy:
           - https://unsaid.santi020k.com/
           - https://unsaid.santi020k.com/es/
           - https://unsaid.santi020k.com/privacy/
+          - https://unsaid.santi020k.com/es/privacy/
           - https://unsaid.santi020k.com/sitemap-index.xml
         revision_url: https://unsaid.santi020k.com/release.json
 hooks:
