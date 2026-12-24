@@ -65,7 +65,7 @@ test('Spanish homepage renders feed section', async ({ page }) => {
 })
 
 test('English privacy page renders with correct title', async ({ page }) => {
-  await page.goto('/privacy')
+  await page.goto('/privacy/')
 
   await expect(page).toHaveTitle(/Privacy policy.*Unsaid/)
 
@@ -73,13 +73,13 @@ test('English privacy page renders with correct title', async ({ page }) => {
 })
 
 test('Spanish privacy page renders with correct title', async ({ page }) => {
-  await page.goto('/es/privacy')
+  await page.goto('/es/privacy/')
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Política de privacidad')
 })
 
 test('English terms page renders with correct title', async ({ page }) => {
-  await page.goto('/terms')
+  await page.goto('/terms/')
 
   await expect(page).toHaveTitle(/Terms.*Unsaid/)
 
@@ -87,7 +87,7 @@ test('English terms page renders with correct title', async ({ page }) => {
 })
 
 test('Spanish terms page renders with correct title', async ({ page }) => {
-  await page.goto('/es/terms')
+  await page.goto('/es/terms/')
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Términos de uso')
 })
@@ -106,4 +106,28 @@ test('archive banner links to the portfolio in the current language', async ({ p
     'href',
     'https://santi020k.com/es/'
   )
+})
+
+test('the archive section says what ended and links to the notes and the code', async ({ page }) => {
+  await page.goto('/')
+
+  const about = page.getByRole('region', { name: 'About this archive' })
+
+  await expect(about.getByRole('heading', { level: 3 })).toHaveText(['What it was', 'What still works', 'What ended'])
+
+  await expect(about.getByRole('link', { name: 'Read the project notes' })).toHaveAttribute(
+    'href',
+    'https://santi020k.com/portfolio/unsaid/'
+  )
+
+  await expect(about.getByRole('link', { name: 'Browse the source code' })).toHaveAttribute(
+    'href',
+    'https://github.com/santi020k/unsaid'
+  )
+
+  await page.goto('/es/')
+
+  await expect(
+    page.getByRole('region', { name: 'Sobre este archivo' }).getByRole('link', { name: 'Leer sobre el proyecto' })
+  ).toHaveAttribute('href', 'https://santi020k.com/es/portfolio/unsaid/')
 })

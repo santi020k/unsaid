@@ -1,6 +1,12 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 const SITE_URL = 'https://unsaid.santi020k.com'
+
+const readGraph = async (page: Page) => {
+  const raw = await page.locator('script[type="application/ld+json"]').textContent()
+
+  return JSON.parse(raw ?? '{}') as { '@context': string; '@graph': Record<string, unknown>[] }
+}
 
 // ── Canonical & hreflang ─────────────────────────────────────────────────────
 
@@ -41,7 +47,7 @@ test('English homepage has meta description', async ({ page }) => {
 
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    'The things everyone knows. The things nobody says.'
+    /^Unsaid was an anonymous writing app in English and Spanish/
   )
 })
 
@@ -68,7 +74,10 @@ test('English homepage has correct Open Graph tags', async ({ page }) => {
 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${SITE_URL}/`)
 
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${SITE_URL}/og/en.png`)
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /^https:\/\/unsaid\.santi020k\.com\/og\/home-en\.png\?v=[0-9a-f]+$/
+  )
 
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US')
 })
@@ -76,7 +85,7 @@ test('English homepage has correct Open Graph tags', async ({ page }) => {
 test('Spanish homepage has correct Open Graph locale', async ({ page }) => {
   await page.goto('/es/')
 
-  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'es_ES')
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'es_CO')
 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${SITE_URL}/es/`)
 })
@@ -88,7 +97,10 @@ test('pages have Twitter summary_large_image card', async ({ page }) => {
 
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
 
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', `${SITE_URL}/og/en.png`)
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    'content',
+    /^https:\/\/unsaid\.santi020k\.com\/og\/home-en\.png\?v=[0-9a-f]+$/
+  )
 })
 
 // ── JSON-LD structured data ──────────────────────────────────────────────────
@@ -96,22 +108,25 @@ test('pages have Twitter summary_large_image card', async ({ page }) => {
 test('English homepage has valid WebSite JSON-LD schema', async ({ page }) => {
   await page.goto('/')
 
-  const raw = await page.locator('script[type="application/ld+json"]').textContent()
-  const schema = JSON.parse(raw ?? '{}') as Record<string, unknown>
+  const schema = await readGraph(page)
 
   expect(schema['@context']).toBe('https://schema.org')
 
-  expect(schema['@type']).toBe('WebSite')
+  expect(schema['@graph']).toContainEqual(
+    expect.objectContaining({ '@type': 'WebSite', name: 'Unsaid', url: `${SITE_URL}/` })
+  )
 
-  expect(schema.name).toBe('Unsaid')
+  expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'WebPage', inLanguage: 'en-US' }))
 
-  expect(schema.url).toBe(`${SITE_URL}/`)
+  expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'Person', name: 'Santiago Molina' }))
+})
 
-  expect(Array.isArray(schema.inLanguage)).toBe(true)
+test('Spanish pages declare their language in the JSON-LD schema', async ({ page }) => {
+  await page.goto('/es/')
 
-  expect(schema.inLanguage).toContain('en')
+  const schema = await readGraph(page)
 
-  expect(schema.inLanguage).toContain('es')
+  expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'WebPage', inLanguage: 'es-CO' }))
 })
 
 // ── robots meta ──────────────────────────────────────────────────────────────
@@ -119,5 +134,5 @@ test('English homepage has valid WebSite JSON-LD schema', async ({ page }) => {
 test('pages are indexable', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index, follow/)
 })

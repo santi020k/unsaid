@@ -36,6 +36,16 @@ test('form textarea has required and maxlength attributes', async ({ page }) => 
   await expect(textarea).toHaveAttribute('maxlength', String(MAX_LEN))
 })
 
+test('the empty form shows its hint in both languages', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.getByPlaceholder('Type your truth here…')).toHaveValue('')
+
+  await page.goto('/es/')
+
+  await expect(page.getByPlaceholder('Escribe tu verdad aquí…')).toHaveValue('')
+})
+
 // ── Character count ──────────────────────────────────────────────────────────
 
 test('English character count shows remaining characters on load', async ({ page }) => {
@@ -107,6 +117,18 @@ test('form status is not visible before interaction', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('#form-status')).toBeHidden()
+})
+
+test('the preview scrolls into view on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+
+  await page.goto('/')
+
+  await page.getByRole('textbox', { name: 'Say it.' }).fill('Small screens hide what you just wrote.')
+
+  await page.getByRole('button', { name: 'Preview privately' }).click()
+
+  await expect(page.locator('#truth-preview')).toBeInViewport({ ratio: 1 })
 })
 
 test('private preview displays text without storing or publishing it', async ({ page }) => {

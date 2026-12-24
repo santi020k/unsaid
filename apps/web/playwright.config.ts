@@ -23,13 +23,11 @@ export default defineConfig({
     }
   ],
   webServer: {
-    // Let the OS select a free port even when another checkout is running.
-    command: 'pnpm exec astro dev --ignore-lock --host 127.0.0.1 --port 0',
-    wait: { stdout: /Local\s+(?<PLAYWRIGHT_TEST_BASE_URL>http:\/\/127\.0\.0\.1:\d+)\//u },
-    env: {
-      ...process.env,
-      ASTRO_DEV_BACKGROUND: '0'
-    },
+    // Serves the built site the way Cloudflare does, with its headers, redirects and 404 pages. Run a build first.
+    // Port 0 lets the OS select a free port even when another checkout is running.
+    command: 'pnpm exec wrangler dev --ip 127.0.0.1 --port 0 --inspector-port 0',
+    wait: { stdout: /Ready on (?<PLAYWRIGHT_TEST_BASE_URL>http:\/\/127\.0\.0\.1:\d+)/u },
+    env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
     timeout: 120_000
   }
 })
