@@ -20,7 +20,8 @@
     },
     "@unsaid/web#test": {
       "dependsOn": ["build"],
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
     },
     "@unsaid/web#deploy": {
       "dependsOn": ["build"],
