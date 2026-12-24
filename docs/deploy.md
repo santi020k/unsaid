@@ -13,9 +13,9 @@ publish:
 
 ```sh
 pnpm install --frozen-lockfile
-quality check
+pnpm verify
 pnpm test
-quality deploy run --target web
+pnpm exec quality deploy run --target web
 ```
 
 `quality deploy run` builds the site, writes the commit to `release.json`, uploads the files with Wrangler, and checks
