@@ -1,23 +1,6 @@
 {
   "editor.rulers": [80],
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "markdown",
-    "astro",
-    "md",
-    "mdx"
-  ],
-  "eslint.useFlatConfig": true,
-  "eslint.workingDirectories": [
-    {
-      "mode": "auto"
-    }
-  ],
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always",
     "source.fixAll.biome": "explicit",
     "source.organizeImports.biome": "explicit"
   },
@@ -30,20 +13,8 @@
   "typescript.preferences.quoteStyle": "single",
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
-  "[javascript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
   "[astro]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[scss]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    "editor.defaultFormatter": "astro-build.astro-vscode"
   },
   "files.exclude": {
     "**/.git": true,
