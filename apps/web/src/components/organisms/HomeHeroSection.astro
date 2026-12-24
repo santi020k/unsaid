@@ -8,19 +8,18 @@ interface Props {
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
-
-const headlineLines = t('hero.headline')
-  .split('\n')
-  .map(s => s.trim())
-  .filter(Boolean)
-
-const subDelayMs = 40 + headlineLines.length * 72 + 48
+const [knownLine, unsaidLine] = t('hero.headline').split('\n')
 ---
 
-<section class="section-shell pt-24 pb-16 text-center">
+<section
+  class="
+    shell pt-16 pb-12 text-center
+    sm:pt-24 sm:pb-16
+  "
+>
   <p
     class="
-      mb-6 animate-fade-in text-label
+      mb-6 animate-hero-line-in text-label
       motion-reduce:animate-none
     "
   >
@@ -28,31 +27,33 @@ const subDelayMs = 40 + headlineLines.length * 72 + 48
   </p>
   <h1
     class="
-      mb-6 hero-headline-stack text-4xl
-      sm:text-5xl
-      lg:text-6xl
+      mb-6 heading-display text-4xl/tight
+      sm:text-5xl/tight
+      lg:text-6xl/tight
     "
   >
-    {
-      headlineLines.map((line, i) => (
-        <span
-          class="
-            hero-headline-line animate-hero-line-in
-            motion-reduce:animate-none
-          "
-          style={`animation-delay: ${String(40 + i * 72)}ms`}
-        >
-          {line}
-        </span>
-      ))
-    }
+    <span
+      class="
+        block animate-hero-line-in text-balance hero-delay-1
+        motion-reduce:animate-none
+      "
+    >
+      {knownLine}
+    </span>{' '}
+    <span
+      class="
+        block animate-hero-line-in text-balance text-accent hero-delay-2
+        motion-reduce:animate-none
+      "
+    >
+      {unsaidLine}
+    </span>
   </h1>
   <p
     class="
-      animate-slide-up text-lg text-text-muted
+      animate-hero-line-in text-lg text-text-muted hero-delay-3
       motion-reduce:animate-none
     "
-    style={`animation-delay: ${String(subDelayMs)}ms`}
   >
     {t('hero.sub')}
   </p>

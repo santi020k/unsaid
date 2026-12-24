@@ -3,24 +3,29 @@
     color-scheme: dark;
   }
 
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
   html {
-    @apply scroll-smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: clip;
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
     @apply bg-void text-text-primary font-sans;
     min-height: 100dvh;
-    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
   }
 
   ::selection {
@@ -33,10 +38,19 @@
     outline-offset: 3px;
     border-radius: 3px;
   }
+}
 
-  /* Skip link */
-  .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50;
-    @apply btn-primary;
-  }
+/* Lumen positions the skip link and shows it on focus. These are the brand colors. */
+.skip-link {
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-void);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
 }

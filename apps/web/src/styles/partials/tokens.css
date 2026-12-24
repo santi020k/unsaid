@@ -2,33 +2,28 @@
   /* ── Palette ─────────────────────────────────────── */
   --color-void: #0b0b0b;
   --color-surface: #151515;
-  --color-surface-raised: #1a1a1a;
-  --color-border: #1f1f1f;
-  --color-border-subtle: #181818;
+  --color-surface-raised: #1c1c1b;
+  --color-border: #2a2a28;
+  /* 3:1 or more on the surface, so the edge of the text field is visible */
+  --color-border-field: #6d6b65;
 
   --color-text-primary: #f2ede6;
-  /* WCAG 2 AA ≥4.5:1 on void (#0b0b0b) for body-scale copy and placeholders */
-  --color-text-muted: #7d8593;
-  /* Slightly dimmer than muted but ≥4.5:1 on void and on surface (#151515) for placeholders / counters */
-  --color-text-faint: #777f8c;
+  /* 7:1 or more on void and on surface */
+  --color-text-muted: #aeaaa2;
+  /* 4.5:1 or more on void and on surface, for counters, placeholders and dates */
+  --color-text-faint: #918d85;
 
   --color-accent: #e8e000;
-  --color-accent-dim: #b3ae00;
-  --color-accent-glow: rgba(232, 224, 0, 0.12);
+  --color-accent-dim: #c9c200;
 
-  --color-danger: #ff4455;
-  --color-success: #00e676;
+  --color-danger: #ff7a85;
 
   /* ── Typography ──────────────────────────────────── */
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   /* ── Radii ───────────────────────────────────────── */
   --radius-card: 0.5rem;
   --radius-pill: 9999px;
-
-  /* ── Shadows ─────────────────────────────────────── */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-accent-glow: 0 0 24px var(--color-accent-glow);
 }

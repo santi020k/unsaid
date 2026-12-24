@@ -1,0 +1,108 @@
+{
+  "generatorVersion": "2.0.1",
+  "routes": {
+    "/": {
+      "alt": "Unsaid. The things everyone knows. The things nobody says.",
+      "description": "Unsaid was an anonymous writing app in English and Spanish, built to learn about AI. Read sample truths and preview your own, privately.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "home-en.png",
+          "primary": true,
+          "url": "/og/home-en.png?v=f98d9ce617bc",
+          "version": "f98d9ce617bc",
+          "width": 1200
+        }
+      ],
+      "pathname": "/",
+      "title": "Anonymous truths"
+    },
+    "/privacy/": {
+      "alt": "Unsaid privacy policy. Your words stay on the page.",
+      "description": "What happens to the text you type in the Unsaid demo, what the archived site stores, and what its host can see.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "privacy-en.png",
+          "primary": true,
+          "url": "/og/privacy-en.png?v=84a3f726c6fb",
+          "version": "84a3f726c6fb",
+          "width": 1200
+        }
+      ],
+      "pathname": "/privacy/",
+      "title": "Privacy policy"
+    },
+    "/terms/": {
+      "alt": "Unsaid terms of use for the archived demo and its open-source code.",
+      "description": "The terms for using the archived Unsaid demo and for reusing its open-source code.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "terms-en.png",
+          "primary": true,
+          "url": "/og/terms-en.png?v=1b034033ea44",
+          "version": "1b034033ea44",
+          "width": 1200
+        }
+      ],
+      "pathname": "/terms/",
+      "title": "Terms of use"
+    },
+    "/es/": {
+      "alt": "Unsaid. Las cosas que todos saben. Las que nadie dice.",
+      "description": "Unsaid fue una app de escritura anónima en inglés y español, creada para aprender sobre IA. Lee verdades de ejemplo y prueba la tuya en privado.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "home-es.png",
+          "primary": true,
+          "url": "/og/home-es.png?v=8d85aaa4afc3",
+          "version": "8d85aaa4afc3",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/",
+      "title": "Verdades anónimas"
+    },
+    "/es/privacy/": {
+      "alt": "Política de privacidad de Unsaid. Tus palabras se quedan en la página.",
+      "description": "Qué pasa con el texto que escribes en la demo de Unsaid, qué guarda el sitio archivado y qué puede ver su proveedor de alojamiento.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "privacy-es.png",
+          "primary": true,
+          "url": "/og/privacy-es.png?v=b7d6670b8f4a",
+          "version": "b7d6670b8f4a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/privacy/",
+      "title": "Política de privacidad"
+    },
+    "/es/terms/": {
+      "alt": "Términos de uso de Unsaid para la demo archivada y su código abierto.",
+      "description": "Los términos para usar la demo archivada de Unsaid y para reutilizar su código abierto.",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "terms-es.png",
+          "primary": true,
+          "url": "/og/terms-es.png?v=35f638c3b668",
+          "version": "35f638c3b668",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/terms/",
+      "title": "Términos de uso"
+    }
+  },
+  "version": 1
+}

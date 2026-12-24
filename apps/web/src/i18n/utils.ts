@@ -1,46 +1,9 @@
-import type { SupportedLocale } from '@/site.config.js'
-import { type UIKey, ui } from './ui.js'
+import type { SupportedLocale } from '@/site.config'
+import { type UIKey, ui } from './ui'
 
-const normalizePathname = (pathname: string): string => {
-  if (pathname === '/es' || pathname === '/es/') {
-    return '/es/'
-  }
-
-  if (pathname.length > 1 && pathname.endsWith('/')) {
-    return pathname.replace(/\/+$/, '') || '/'
-  }
-
-  return pathname
-}
-
-/**
- * Resolves the English and Spanish URLs for the current logical page (for hreflang and the language switcher).
- */
-export const getLocalePaths = (pathname: string): { en: string; es: string } => {
-  const p = normalizePathname(pathname)
-
-  if (p === '/' || p === '/es' || p === '/es/') {
-    return { en: '/', es: '/es/' }
-  }
-
-  if (p.startsWith('/es/') && p.length > 4) {
-    const enPath = p.slice(3)
-
-    return { en: enPath.startsWith('/') ? enPath : `/${enPath}`, es: p }
-  }
-
-  if (p.startsWith('/')) {
-    return { en: p, es: `/es${p === '/' ? '/' : p}` }
-  }
-
-  return { en: '/', es: '/es/' }
-}
-
-export const getAlternatePath = (locale: SupportedLocale, pathname: string): string => {
-  const paths = getLocalePaths(pathname)
-
-  return locale === 'en' ? paths.es : paths.en
-}
+/** The same page in the other language, for the language switcher. */
+export const getAlternatePath = (locale: SupportedLocale, pathname: string): string =>
+  locale === 'en' ? `/es${pathname}` : pathname.slice('/es'.length)
 
 const getLocaleString = (locale: SupportedLocale, key: UIKey): string => {
   const table = locale === 'en' ? ui.en : ui.es

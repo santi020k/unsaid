@@ -1,0 +1,50 @@
+---
+import { useTranslations } from '@/i18n/utils'
+import { SITE, type SupportedLocale } from '@/site.config'
+
+interface Props {
+  locale: SupportedLocale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const facts = [
+  { title: t('about.was_title'), body: t('about.was_body') },
+  { title: t('about.works_title'), body: t('about.works_body') },
+  { title: t('about.ended_title'), body: t('about.ended_body') }
+]
+
+const projectUrl = `${SITE.authorUrl}${locale === 'es' ? '/es' : ''}/portfolio/unsaid/`
+---
+
+<section id="about" class="shell pt-20" aria-labelledby="about-heading">
+  <div class="border-t border-border pt-12" data-animate>
+    <h2
+      id="about-heading"
+      class="
+        mb-8 heading-display text-2xl
+        sm:text-3xl
+      "
+    >
+      {t('about.title')}
+    </h2>
+    <div
+      class="
+        grid gap-8
+        md:grid-cols-3
+      "
+    >
+      {facts.map(fact => (
+        <div>
+          <h3 class="mb-2 font-semibold text-accent">{fact.title}</h3>
+          <p class="text-text-muted">{fact.body}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+      <a href={projectUrl} class="py-1 text-link">{t('about.project_link')}</a>
+      <a href={SITE.repositoryUrl} class="py-1 text-link">{t('about.source_link')}</a>
+    </p>
+  </div>
+</section>

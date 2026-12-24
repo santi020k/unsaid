@@ -4,7 +4,13 @@ import { defineConfig } from 'astro/config'
 
 export default defineConfig({
   site: 'https://unsaid.santi020k.com',
-  integrations: [sitemap()],
+  trailingSlash: 'always',
+  integrations: [
+    sitemap({
+      filter: page => !page.includes('/404'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } }
+    })
+  ],
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],
@@ -12,10 +18,14 @@ export default defineConfig({
       prefixDefaultLocale: false
     }
   },
-  vite: {
-    plugins: [tailwindcss()]
+  build: {
+    // Keeps `/es/404.html` as a file, which Cloudflare serves for missing Spanish pages.
+    format: 'preserve',
+    // The Content Security Policy allows no inline code, so styles and scripts are always files.
+    inlineStylesheets: 'never'
   },
-  image: {
-    domains: []
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    plugins: [tailwindcss()]
   }
 })

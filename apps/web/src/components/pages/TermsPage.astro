@@ -1,0 +1,59 @@
+---
+import LegalPageShell from '@/components/molecules/LegalPageShell.astro'
+
+import { useTranslations } from '@/i18n/utils'
+import { SITE, type SupportedLocale } from '@/site.config'
+
+interface Props {
+  locale: SupportedLocale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const licenseUrl = `${SITE.repositoryUrl}/blob/main/LICENSE`
+---
+
+<LegalPageShell locale={locale} page="terms">
+  <section>
+    <h2>{t('terms.acceptance_title')}</h2>
+    <p>{t('terms.acceptance_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.service_title')}</h2>
+    <p>{t('terms.service_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.content_title')}</h2>
+    <p>{t('terms.content_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.disclaimer_title')}</h2>
+    <p>
+      {t('terms.disclaimer_prefix')} <a href={SITE.repositoryUrl}>{t('terms.disclaimer_project')}</a> {t('terms.disclaimer_suffix')}
+    </p>
+  </section>
+  <section>
+    <h2>{t('terms.liability_title')}</h2>
+    <p>{t('terms.liability_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.indemnity_title')}</h2>
+    <p>{t('terms.indemnity_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.license_title')}</h2>
+    <p>
+      {t('terms.license_prefix')} <a href={licenseUrl}>{t('terms.license_link')}</a>{t('terms.license_suffix')}
+    </p>
+  </section>
+  <section>
+    <h2>{t('terms.changes_title')}</h2>
+    <p>{t('terms.changes_body')}</p>
+  </section>
+  <section>
+    <h2>{t('terms.contact_title')}</h2>
+    <p>
+      {t('terms.contact_prefix')} <a href={SITE.repositoryUrl}>{t('terms.contact_github')}</a>{t('terms.contact_middle')} <a href={SITE.authorUrl}>{t('terms.contact_author')}</a>{t('terms.contact_suffix')}
+    </p>
+  </section>
+</LegalPageShell>

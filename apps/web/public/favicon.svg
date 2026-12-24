@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Unsaid</title>
+  <rect id="tile" width="1024" height="1024" rx="224" fill="#0b0b0b"/>
+  <g fill="#e8e000" fill-rule="evenodd" transform="translate(512 512) scale(1.28) translate(-512 -461)">
+    <path d="M205.1 512A312 312 0 0 1 426 268.1V322.4A248 248 0 0 0 267.8 512Z"/>
+    <path d="M818.9 512A312 312 0 0 0 598 268.1V322.4A248 248 0 0 1 756.2 512Z"/>
+    <path d="M452 261.8A312 312 0 0 1 503 256.1V304L483 341H461L477 307H452Z"/>
+    <path d="M521 256.1A312 312 0 0 1 572 261.8V304L552 341H530L546 307H521Z"/>
+    <path d="M512 358a154 154 0 1 0 0 308a154 154 0 1 0 0-308ZM550.5 440a38.5 38.5 0 1 1 0 77a38.5 38.5 0 1 1 0-77Z"/>
+  </g>
+</svg>

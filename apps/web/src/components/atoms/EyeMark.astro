@@ -1,0 +1,20 @@
+---
+import { eyeMarkPaths, eyeMarkViewBox } from '@/brand/eye-mark'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={eyeMarkViewBox}
+  fill="currentColor"
+  fill-rule="evenodd"
+  class={className}
+  aria-hidden="true"
+>
+  {eyeMarkPaths.map(path => <path d={path} />)}
+</svg>

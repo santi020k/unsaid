@@ -1,0 +1,42 @@
+---
+import LegalPageShell from '@/components/molecules/LegalPageShell.astro'
+
+import { useTranslations } from '@/i18n/utils'
+import { SITE, type SupportedLocale } from '@/site.config'
+
+interface Props {
+  locale: SupportedLocale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+---
+
+<LegalPageShell locale={locale} page="privacy">
+  <section>
+    <h2>{t('privacy.summary_title')}</h2>
+    <p>{t('privacy.summary_body')}</p>
+  </section>
+  <section>
+    <h2>{t('privacy.content_title')}</h2>
+    <p>{t('privacy.content_body')}</p>
+  </section>
+  <section>
+    <h2>{t('privacy.host_title')}</h2>
+    <p>{t('privacy.host_body')}</p>
+  </section>
+  <section>
+    <h2>{t('privacy.original_title')}</h2>
+    <p>{t('privacy.original_body')}</p>
+  </section>
+  <section>
+    <h2>{t('privacy.contact_title')}</h2>
+    <p>
+      {t('privacy.contact_prefix')} <a href={SITE.repositoryUrl}>{t('privacy.contact_github')}</a>{t('privacy.contact_middle')} <a href={SITE.authorUrl}>{t('privacy.contact_author')}</a>{t('privacy.contact_suffix')}
+    </p>
+  </section>
+  <section>
+    <h2>{t('privacy.changes_title')}</h2>
+    <p>{t('privacy.changes_body')}</p>
+  </section>
+</LegalPageShell>

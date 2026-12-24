@@ -1,0 +1,17 @@
+# Files that earlier versions of the site published.
+/banner.png /og/home-en.png 301
+/banner.webp /og/home-en.png 301
+/logo.png /icon-512.png 301
+/logo.webp /icon-512.png 301
+/logo-simple.png /icon-512.png 301
+/logo-simple.webp /icon-512.png 301
+/logo-transparent.png /icon-512.png 301
+/logo-transparent.webp /icon-512.png 301
+/logo-simple-cropped-transparent.png /icon-512.png 301
+/logo-simple-cropped-transparent.webp /icon-512.png 301
+/favicon.png /icon-512.png 301
+/favicon-transparent.png /icon-512.png 301
+/favicon-16x16.png /favicon.ico 301
+/favicon-32x32.png /favicon.ico 301
+/android-chrome-192x192.png /icon-192.png 301
+/android-chrome-512x512.png /icon-512.png 301

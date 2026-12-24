@@ -10,24 +10,38 @@ interface Props {
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
-const samplePosts = [t('demo.sample_one'), t('demo.sample_two')]
+
+const samples = [
+  t('feed.sample_1'),
+  t('feed.sample_2'),
+  t('feed.sample_3'),
+  t('feed.sample_4'),
+  t('feed.sample_5'),
+  t('feed.sample_6')
+]
 ---
 
-<section aria-labelledby="feed-heading">
-  <div class="mb-8 flex items-center gap-3" data-animate>
-    <span class="accent-dot" aria-hidden="true"></span>
-    <h2 id="feed-heading" class="text-label">{t('feed.title')}</h2>
+<section class="shell pt-16" aria-labelledby="feed-heading">
+  <div class="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2" data-animate>
+    <h2 id="feed-heading" class="flex items-center gap-3 text-label">
+      <span class="accent-dot" aria-hidden="true"></span>
+      {t('feed.title')}
+    </h2>
+    <p class="text-sm text-text-muted">{t('feed.note')}</p>
   </div>
 
-  <div class="flex flex-col gap-4" data-stagger>
-    <article id="truth-preview" class="truth-card" hidden>
-      <h3 class="mb-3 text-label">{t('demo.preview')}</h3>
-      <p
-        id="truth-preview-content"
-        class="font-mono text-sm/relaxed wrap-break-word text-text-primary"
-      >
-      </p>
-    </article>
-    {samplePosts.map(content => <TruthCard content={content} />)}
-  </div>
+  <article id="truth-preview" class="mb-4 truth-card scroll-my-24 border-accent" hidden>
+    <h3 class="mb-3 text-label text-accent">{t('feed.preview')}</h3>
+    <p id="truth-preview-content" class="font-mono text-base/relaxed wrap-anywhere text-text-primary"></p>
+  </article>
+
+  <ul
+    class="
+      m-0 grid list-none gap-4 p-0
+      md:grid-cols-2
+    "
+    data-animate
+  >
+    {samples.map(content => <TruthCard content={content} />)}
+  </ul>
 </section>
