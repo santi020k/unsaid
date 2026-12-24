@@ -71,6 +71,8 @@ const cards = Object.entries(pages).flatMap(([locale, localePages]) =>
 )
 
 export default definePresetConfig({
+  // The font is installed at the repository root. Paths relative to it are the same on every computer.
+  cache: { sourceRoot: '../..' },
   cards,
   clean: true,
   icons: {

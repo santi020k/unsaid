@@ -12,7 +12,6 @@ dist/
 playwright-report/
 test-results/
 coverage/
-.og-cache.json
 .lighthouseci/
 .lighthouseci-mobile/
 .pawl/backups/
