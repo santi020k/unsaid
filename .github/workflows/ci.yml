@@ -33,19 +33,26 @@ jobs:
       - name: Check santi020k tool versions
         run: quality stack check
 
+      # Installs from apps/web, where Playwright is a dependency. pnpm installs the whole workspace from there.
       - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
           cache-save: default-branch
           node-version-file: .node-version
+          working-directory: apps/web
           task-cache-path: .turbo/cache
           task-cache-key: ci
           playwright-browsers: chromium
 
-      - name: Install Chromium system dependencies
-        run: pnpm --filter @unsaid/web exec playwright install-deps chromium
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install the Tilde languages
+        run: pnpm exec tilde install
 
       - name: Check the repository
-        run: quality check --fail-fast --format github
+        run: quality check --require-checks --fail-fast --format github
 
       # Turbo runs the tests of the packages this pull request changed, and of what depends on them.
       - name: Test the affected packages
